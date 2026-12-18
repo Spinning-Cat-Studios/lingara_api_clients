@@ -72,6 +72,7 @@ type SendDialogueTurnEvent interface{ isSendDialogueTurnEvent() }
 
 func (SendDialogueTurnEventDelta) isSendDialogueTurnEvent()      {}
 func (SendDialogueTurnEventNotice) isSendDialogueTurnEvent()     {}
+func (SendDialogueTurnEventTopic) isSendDialogueTurnEvent()      {}
 func (SendDialogueTurnEventTransition) isSendDialogueTurnEvent() {}
 func (SendDialogueTurnEventDone) isSendDialogueTurnEvent()       {}
 func (SendDialogueTurnEventError) isSendDialogueTurnEvent()      {}
@@ -84,6 +85,10 @@ func decodeSendDialogueTurnEvent(name string, frame []byte) (SendDialogueTurnEve
 		return e, true, err
 	case "notice":
 		var e SendDialogueTurnEventNotice
+		err := json.Unmarshal(frame, &e)
+		return e, true, err
+	case "topic":
+		var e SendDialogueTurnEventTopic
 		err := json.Unmarshal(frame, &e)
 		return e, true, err
 	case "transition":

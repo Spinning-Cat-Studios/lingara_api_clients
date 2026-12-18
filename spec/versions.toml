@@ -171,8 +171,23 @@ at = "2026-11-05T09:28:48Z"
 [[version]]
 id = "2026-11-current-crayfish"
 minted_at = "2026-11-05T09:28:48Z"
-state = "development"
+state = "supported"
+spec_sha256 = "106e19fabad771ad38c75f173561dcebb90a04e5c6b03f1f47907965d0ead5b0"
+asyncapi_sha256 = "6087dc00d1102491dc6b4d1fe629ceab1d52e404f1fc16b084b01ac111698c01"
 
 [[version.history]]
 state = "development"
 at = "2026-11-05T09:28:48Z"
+
+[[version.history]]
+state = "supported"
+at = "2026-12-18T08:20:29Z"
+
+[[version]]
+id = "2026-12-festive-robin"
+minted_at = "2026-12-18T08:20:29Z"
+state = "development"
+
+[[version.history]]
+state = "development"
+at = "2026-12-18T08:20:29Z"

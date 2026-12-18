@@ -20,6 +20,9 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Runner DNS blips outlast cargo's default 3 retries (~2 min); 10 rides
+  # out ~5 min with cargo's own backoff and costs nothing when healthy.
+  CARGO_NET_RETRY: 10
   TAG: ${{ github.ref_name }}
 
 jobs:
@@ -31,7 +34,9 @@ jobs:
       registries: ${{ steps.matrix.outputs.registries }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release --locked -p release-manifest
       - name: languages.toml agrees with the tree, and the tag may be released
@@ -50,7 +55,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release --locked -p lingara-conformance-server
       - uses: actions/upload-artifact@v4
@@ -83,11 +90,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      # The workspace builds on stable; the floor, 1.87, is proved on the
+      # The workspace builds on RUST_TOOLCHAIN; the floor, 1.87, is proved on the
       # packaged crate below, as a stranger receives it.
       - if: matrix.id == 'rust'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.91.1"
           components: clippy
       - if: matrix.id == 'rust'
         uses: Swatinem/rust-cache@v2
@@ -189,7 +197,9 @@ jobs:
         run: npm publish --dry-run --tag next "$RUNNER_TEMP/artefact/${{ matrix.uploaded }}"
 
       - if: matrix.registry == 'crates.io'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - if: matrix.registry == 'crates.io'
         run: cargo publish --dry-run --locked -p "$PACKAGE"
 
@@ -362,7 +372,9 @@ jobs:
           name: release-manifest
           path: ${{ runner.temp }}/bin
       - run: chmod +x "$RUNNER_TEMP/bin/release-manifest" && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - run: rustup toolchain install 1.87 --profile minimal
       - id: probe
         run: echo "state=$(sh tools/release-manifest/probe.sh rust "$TAG")" >> "$GITHUB_OUTPUT"

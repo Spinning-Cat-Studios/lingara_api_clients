@@ -20,9 +20,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.
+ * Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
  *
- * Values: CHECKPOINT_UNREACHABLE,OUTCOME_UNREACHABLE,PREDICATE_UNCHECKED,STANCE_CONTRADICTION,STEER_WEAK,SCHEMA_V2
+ * Values: CHECKPOINT_UNREACHABLE,OUTCOME_UNREACHABLE,PREDICATE_UNCHECKED,STANCE_CONTRADICTION,STEER_WEAK,SCHEMA_V2,SCHEMA_V3
  */
 @Serializable
 public enum class DialogueWarningCode(public val value: kotlin.String) {
@@ -43,7 +43,10 @@ public enum class DialogueWarningCode(public val value: kotlin.String) {
     STEER_WEAK("steer_weak"),
 
     @SerialName(value = "schema_v2")
-    SCHEMA_V2("schema_v2");
+    SCHEMA_V2("schema_v2"),
+
+    @SerialName(value = "schema_v3")
+    SCHEMA_V3("schema_v3");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

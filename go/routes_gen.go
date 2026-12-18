@@ -35,7 +35,7 @@ var routes = map[string]route{
 	"saveCanvasDraft":     {method: "PUT", path: "/v1/canvases/{canvas_id}/draft", needsToken: true},
 	"saveDialogueDraft":   {method: "PUT", path: "/v1/dialogues/{dialogue_id}/draft", needsToken: true},
 	"sendDialogueTurn": {method: "POST", path: "/v1/embed/dialogue/turns", needsToken: true,
-		stream: &streamRoute{requestBody: "DialogueTurnRequest", events: []string{"delta", "notice", "transition", "done", "error"}, ends: map[string]ending{"done": endQuiet, "error": endRaise}}},
+		stream: &streamRoute{requestBody: "DialogueTurnRequest", events: []string{"delta", "notice", "topic", "transition", "done", "error"}, ends: map[string]ending{"done": endQuiet, "error": endRaise}}},
 	"sendEvent": {method: "POST", path: "/v1/events", needsToken: true},
 	"sendTutorMessage": {method: "POST", path: "/v1/tutor/message", needsToken: true,
 		stream: &streamRoute{requestBody: "TutorTurnRequest", events: []string{"delta", "notice", "done", "error"}, ends: map[string]ending{"done": endQuiet, "error": endRaise}}},

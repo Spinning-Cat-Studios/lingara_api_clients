@@ -691,7 +691,7 @@ pub struct DialogueActive {
     pub definition: DialogueDefinition,
     pub revision: i32,
 }
-///A dialogue.v1 or dialogue.v2 document.
+///A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(transparent)]
 pub struct DialogueDefinition(
@@ -926,6 +926,8 @@ pub struct DialoguePage {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DialoguePlanRequest {
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub agenda: ::std::vec::Vec<::std::string::String>,
     pub beats: u16,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub current: ::std::option::Option<DialoguePlanRequestCurrent>,
@@ -1210,6 +1212,11 @@ pub struct DialogueSummary {
     pub npc_count: i32,
     pub updated_at: ::std::string::String,
 }
+///`DialogueTopic`
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct DialogueTopic {
+    pub id: ::std::string::String,
+}
 ///The edge the conversation just crossed. Move your story to `to`. If no edge was crossed, no `transition` is sent; a `transition_unavailable` notice means the check could not run this turn.
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DialogueTransition {
@@ -1361,7 +1368,7 @@ pub struct DialogueWarning {
     pub code: DialogueWarningCode,
     pub path: ::std::string::String,
 }
-///Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.
+///Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -1387,6 +1394,8 @@ pub enum DialogueWarningCode {
     SteerWeak,
     #[serde(rename = "schema_v2")]
     SchemaV2,
+    #[serde(rename = "schema_v3")]
+    SchemaV3,
 }
 impl ::std::fmt::Display for DialogueWarningCode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -1397,6 +1406,7 @@ impl ::std::fmt::Display for DialogueWarningCode {
             Self::StanceContradiction => f.write_str("stance_contradiction"),
             Self::SteerWeak => f.write_str("steer_weak"),
             Self::SchemaV2 => f.write_str("schema_v2"),
+            Self::SchemaV3 => f.write_str("schema_v3"),
         }
     }
 }
@@ -1412,6 +1422,7 @@ impl ::std::str::FromStr for DialogueWarningCode {
             "stance_contradiction" => Ok(Self::StanceContradiction),
             "steer_weak" => Ok(Self::SteerWeak),
             "schema_v2" => Ok(Self::SchemaV2),
+            "schema_v3" => Ok(Self::SchemaV3),
             _ => Err("invalid value".into()),
         }
     }
@@ -1897,6 +1908,8 @@ pub struct GraphCheckpoint {
     ///The one outcome the character should drive toward, as plain-language text. The other edges are never shown to it.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub steer: ::std::option::Option<GraphCheckpointSteer>,
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub topics: ::std::vec::Vec<GraphTopic>,
 }
 ///`GraphCheckpointGoal`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -2065,6 +2078,69 @@ impl ::std::convert::TryFrom<::std::string::String> for GraphEdgeWhen {
     }
 }
 impl<'de> ::serde::Deserialize<'de> for GraphEdgeWhen {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///`GraphTopic`
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct GraphTopic {
+    pub about: GraphTopicAbout,
+    pub id: ::std::string::String,
+}
+///`GraphTopicAbout`
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct GraphTopicAbout(::std::string::String);
+impl ::std::ops::Deref for GraphTopicAbout {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<GraphTopicAbout> for ::std::string::String {
+    fn from(value: GraphTopicAbout) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for GraphTopicAbout {
+    type Err = self::error::ConversionError;
+    fn from_str(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 80usize {
+            return Err("longer than 80 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for GraphTopicAbout {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for GraphTopicAbout {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for GraphTopicAbout {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -2667,6 +2743,8 @@ pub enum PlanReason {
     Crossed,
     #[serde(rename = "exhausted")]
     Exhausted,
+    #[serde(rename = "shift")]
+    Shift,
 }
 impl ::std::fmt::Display for PlanReason {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -2674,6 +2752,7 @@ impl ::std::fmt::Display for PlanReason {
             Self::Start => f.write_str("start"),
             Self::Crossed => f.write_str("crossed"),
             Self::Exhausted => f.write_str("exhausted"),
+            Self::Shift => f.write_str("shift"),
         }
     }
 }
@@ -2686,6 +2765,7 @@ impl ::std::str::FromStr for PlanReason {
             "start" => Ok(Self::Start),
             "crossed" => Ok(Self::Crossed),
             "exhausted" => Ok(Self::Exhausted),
+            "shift" => Ok(Self::Shift),
             _ => Err("invalid value".into()),
         }
     }

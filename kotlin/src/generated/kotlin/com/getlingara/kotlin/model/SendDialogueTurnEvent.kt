@@ -20,6 +20,10 @@ public sealed interface SendDialogueTurnEvent {
     @Serializable
     public data class Notice(public val data: com.getlingara.kotlin.model.Notice) : SendDialogueTurnEvent
 
+    /** The `topic` event. */
+    @Serializable
+    public data class Topic(public val data: com.getlingara.kotlin.model.DialogueTopic) : SendDialogueTurnEvent
+
     /** The `transition` event. */
     @Serializable
     public data class Transition(public val data: com.getlingara.kotlin.model.DialogueTransition) : SendDialogueTurnEvent

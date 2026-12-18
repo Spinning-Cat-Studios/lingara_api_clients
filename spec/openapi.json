@@ -3,7 +3,7 @@
   "info": {
     "title": "Lingara API",
     "x-i18n": "info",
-    "version": "2026-11-current-crayfish",
+    "version": "2026-12-festive-robin",
     "description": "Generate vocabulary lists and lesson plans, and hold tutor conversations, in the languages Lingara teaches. Each call is paid for by the client that makes it: an `allowance` client spends its owner's allowance, and a `metered` client is billed for its usage."
   },
   "servers": [
@@ -1643,7 +1643,7 @@
         ],
         "x-i18n": "ops.dialogue_turn",
         "summary": "Send a line to an NPC",
-        "description": "Sends the player's `line` to a character and streams the character's reply as `delta` events, ending with `done`. Give the character its own fluency in `npc.languages`, and choose with `pedagogy` whether it accommodates the learner. Nothing is stored: send the conversation so far in `history`. Send a `checkpoint` with its open `edges` and the `facts` it may reveal, and the stream adds a `transition` event before `done` when the conversation crosses an edge. Each turn is billed to a `metered` client; any other caller gets `403 embed_needs_metered`.",
+        "description": "Sends the player's `line` to a character and streams the character's reply as `delta` events, ending with `done`. Give the character its own fluency in `npc.languages`, and choose with `pedagogy` whether it accommodates the learner. Nothing is stored: send the conversation so far in `history`. Send a `checkpoint` with its open `edges` and the `facts` it may reveal, and the stream adds a `transition` event before `done` when the conversation crosses an edge. Each turn is billed to a `metered` client; any other caller gets `403 embed_needs_metered`. Add `topics` to the `checkpoint` and a `topic` event, sent before any `transition`, names the topic the player's line touched.",
         "security": [
           {
             "oauth2": [
@@ -1748,6 +1748,24 @@
                           "contentMediaType": "application/json",
                           "contentSchema": {
                             "$ref": "#/components/schemas/Notice"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "event",
+                        "data"
+                      ],
+                      "properties": {
+                        "event": {
+                          "const": "topic"
+                        },
+                        "data": {
+                          "contentMediaType": "application/json",
+                          "contentSchema": {
+                            "$ref": "#/components/schemas/DialogueTopic"
                           }
                         }
                       }
@@ -2959,7 +2977,7 @@
         ],
         "x-i18n": "ops.dialogues_create",
         "summary": "Create a dialogue",
-        "description": "Saves a new dialogue graph as a draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. An account has at most 20 dialogues.",
+        "description": "Saves a new dialogue graph as a draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. An account has at most 20 dialogues. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.",
         "security": [
           {
             "oauth2": [
@@ -3271,7 +3289,7 @@
         ],
         "x-i18n": "ops.dialogue_draft",
         "summary": "Save a dialogue's draft",
-        "description": "Replaces the draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`.",
+        "description": "Replaces the draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.",
         "security": [
           {
             "oauth2": [
@@ -3529,7 +3547,7 @@
         ],
         "x-i18n": "ops.dialogue_export",
         "summary": "Export a dialogue",
-        "description": "Answers the stored document (`dialogue.v1` or `dialogue.v2`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.",
+        "description": "Answers the stored document (`dialogue.v1`, `dialogue.v2` or `dialogue.v3`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.",
         "security": [
           {
             "oauth2": [
@@ -6087,6 +6105,13 @@
             ],
             "minLength": 1,
             "maxLength": 200
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphTopic"
+            },
+            "maxItems": 16
           }
         },
         "required": [
@@ -6115,6 +6140,24 @@
           "id",
           "to",
           "when"
+        ]
+      },
+      "GraphTopic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id",
+          "about"
         ]
       },
       "FactValue": {
@@ -6147,6 +6190,17 @@
         "required": [
           "edge",
           "to"
+        ]
+      },
+      "DialogueTopic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
         ]
       },
       "DialoguePlanRequest": {
@@ -6201,6 +6255,13 @@
               "type": "string"
             },
             "maxItems": 8
+          },
+          "agenda": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
           },
           "visited": {
             "type": "array",
@@ -6400,7 +6461,8 @@
         "enum": [
           "start",
           "crossed",
-          "exhausted"
+          "exhausted",
+          "shift"
         ]
       },
       "KeptReason": {
@@ -6912,9 +6974,9 @@
       "DialogueDefinition": {
         "type": "object",
         "x-i18n": "schemas.dialogues.definition",
-        "description": "A dialogue.v1 or dialogue.v2 document.",
+        "description": "A dialogue.v1, dialogue.v2 or dialogue.v3 document.",
         "externalDocs": {
-          "url": "https://getlingara.com/schemas/dialogue.v2.schema.json"
+          "url": "https://getlingara.com/schemas/dialogue.v3.schema.json"
         }
       },
       "CreateDialogueRequest": {
@@ -6986,14 +7048,15 @@
       "DialogueWarningCode": {
         "type": "string",
         "x-i18n": "schemas.dialogues.warning_code",
-        "description": "Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.",
+        "description": "Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.",
         "enum": [
           "checkpoint_unreachable",
           "outcome_unreachable",
           "predicate_unchecked",
           "stance_contradiction",
           "steer_weak",
-          "schema_v2"
+          "schema_v2",
+          "schema_v3"
         ]
       },
       "DialogueWarning": {

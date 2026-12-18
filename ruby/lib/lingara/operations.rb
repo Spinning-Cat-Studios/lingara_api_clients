@@ -256,7 +256,7 @@ module Lingara
       needs_token: true,
       request_body: "DialogueTurnRequest",
       response: nil,
-      stream: {union: "SendDialogueTurnEvent", events: {"delta" => "SendDialogueTurnEventDelta", "notice" => "SendDialogueTurnEventNotice", "transition" => "SendDialogueTurnEventTransition", "done" => "SendDialogueTurnEventDone", "error" => "SendDialogueTurnEventError"}.freeze, ends: {"done" => :quiet, "error" => :raise}.freeze}.freeze
+      stream: {union: "SendDialogueTurnEvent", events: {"delta" => "SendDialogueTurnEventDelta", "notice" => "SendDialogueTurnEventNotice", "topic" => "SendDialogueTurnEventTopic", "transition" => "SendDialogueTurnEventTransition", "done" => "SendDialogueTurnEventDone", "error" => "SendDialogueTurnEventError"}.freeze, ends: {"done" => :quiet, "error" => :raise}.freeze}.freeze
     }.freeze,
     "sendEvent" => {
       method: "POST",

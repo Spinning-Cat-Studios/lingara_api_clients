@@ -2,10 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Lingara API",
-    "version": "2026-10-dauntless-hoopoe",
+    "version": "2026-11-current-crayfish",
     "description": "Generate vocabulary lists and lesson plans, and hold tutor conversations, in the languages Lingara teaches. Each call is paid for by the client that makes it: an `allowance` client spends its owner's allowance, and a `metered` client is billed for its usage.",
     "x-lingara-view": {
-      "source": "backend@eace1b3bb63d501ecc2f338770860fbf4db8b747",
+      "source": "backend@911796dfd667d6f5f5e944c4e0388a3c9895131d",
       "from": "3.2.0"
     }
   },
@@ -1874,7 +1874,7 @@
           "dialogues"
         ],
         "summary": "Create a dialogue",
-        "description": "Saves a new dialogue graph as a draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. An account has at most 20 dialogues.",
+        "description": "Saves a new dialogue graph as a draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. An account has at most 20 dialogues. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.",
         "security": [
           {
             "oauth2": [
@@ -2180,7 +2180,7 @@
           "dialogues"
         ],
         "summary": "Save a dialogue's draft",
-        "description": "Replaces the draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`.",
+        "description": "Replaces the draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.",
         "security": [
           {
             "oauth2": [
@@ -2434,7 +2434,7 @@
           "dialogues"
         ],
         "summary": "Export a dialogue",
-        "description": "Answers the stored document (`dialogue.v1` or `dialogue.v2`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.",
+        "description": "Answers the stored document (`dialogue.v1`, `dialogue.v2` or `dialogue.v3`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.",
         "security": [
           {
             "oauth2": [
@@ -4880,6 +4880,13 @@
             ],
             "minLength": 1,
             "maxLength": 200
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphTopic"
+            },
+            "maxItems": 16
           }
         },
         "required": [
@@ -4908,6 +4915,24 @@
           "id",
           "to",
           "when"
+        ]
+      },
+      "GraphTopic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id",
+          "about"
         ]
       },
       "FactValue": {
@@ -4939,6 +4964,17 @@
         "required": [
           "edge",
           "to"
+        ]
+      },
+      "DialogueTopic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
         ]
       },
       "DialoguePlanRequest": {
@@ -4992,6 +5028,13 @@
               "type": "string"
             },
             "maxItems": 8
+          },
+          "agenda": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
           },
           "visited": {
             "type": "array",
@@ -5191,7 +5234,8 @@
         "enum": [
           "start",
           "crossed",
-          "exhausted"
+          "exhausted",
+          "shift"
         ]
       },
       "KeptReason": {
@@ -5700,9 +5744,9 @@
       },
       "DialogueDefinition": {
         "type": "object",
-        "description": "A dialogue.v1 or dialogue.v2 document.",
+        "description": "A dialogue.v1, dialogue.v2 or dialogue.v3 document.",
         "externalDocs": {
-          "url": "https://getlingara.com/schemas/dialogue.v2.schema.json"
+          "url": "https://getlingara.com/schemas/dialogue.v3.schema.json"
         }
       },
       "CreateDialogueRequest": {
@@ -5773,14 +5817,15 @@
       },
       "DialogueWarningCode": {
         "type": "string",
-        "description": "Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.",
+        "description": "Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.",
         "enum": [
           "checkpoint_unreachable",
           "outcome_unreachable",
           "predicate_unchecked",
           "stance_contradiction",
           "steer_weak",
-          "schema_v2"
+          "schema_v2",
+          "schema_v3"
         ]
       },
       "DialogueWarning": {
@@ -6585,6 +6630,24 @@
           }
         }
       },
+      "SendDialogueTurnEventTopic": {
+        "type": "object",
+        "required": [
+          "event",
+          "data"
+        ],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": [
+              "topic"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/DialogueTopic"
+          }
+        }
+      },
       "SendDialogueTurnEventTransition": {
         "type": "object",
         "required": [
@@ -6648,6 +6711,9 @@
             "$ref": "#/components/schemas/SendDialogueTurnEventNotice"
           },
           {
+            "$ref": "#/components/schemas/SendDialogueTurnEventTopic"
+          },
+          {
             "$ref": "#/components/schemas/SendDialogueTurnEventTransition"
           },
           {
@@ -6662,6 +6728,7 @@
           "mapping": {
             "delta": "#/components/schemas/SendDialogueTurnEventDelta",
             "notice": "#/components/schemas/SendDialogueTurnEventNotice",
+            "topic": "#/components/schemas/SendDialogueTurnEventTopic",
             "transition": "#/components/schemas/SendDialogueTurnEventTransition",
             "done": "#/components/schemas/SendDialogueTurnEventDone",
             "error": "#/components/schemas/SendDialogueTurnEventError"
@@ -6822,6 +6889,7 @@
       "events": [
         "delta",
         "notice",
+        "topic",
         "transition",
         "done",
         "error"

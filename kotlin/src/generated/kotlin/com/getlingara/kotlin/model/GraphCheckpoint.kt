@@ -15,6 +15,7 @@
 
 package com.getlingara.kotlin.model
 
+import com.getlingara.kotlin.model.GraphTopic
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -27,6 +28,7 @@ import kotlinx.serialization.Contextual
  * @param goal 
  * @param mayDisclose 
  * @param steer The one outcome the character should drive toward, as plain-language text. The other edges are never shown to it.
+ * @param topics 
  */
 @Serializable
 
@@ -43,7 +45,10 @@ public data class GraphCheckpoint (
 
     /* The one outcome the character should drive toward, as plain-language text. The other edges are never shown to it. */
     @SerialName(value = "steer")
-    val steer: kotlin.String? = null
+    val steer: kotlin.String? = null,
+
+    @SerialName(value = "topics")
+    val topics: kotlin.collections.List<GraphTopic>? = null
 
 ) {
 

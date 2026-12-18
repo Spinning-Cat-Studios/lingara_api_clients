@@ -27,6 +27,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         turns: 0,
         beats: 0,
         history: Vec::new(),
+        agenda: Vec::new(),
     };
     match client.plan_dialogue(&request).await?.into_inner() {
         DialoguePlanResponse::Planned { fragment } => {

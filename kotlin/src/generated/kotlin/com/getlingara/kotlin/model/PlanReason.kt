@@ -22,7 +22,7 @@ import kotlinx.serialization.Serializable
 /**
  * 
  *
- * Values: START,CROSSED,EXHAUSTED
+ * Values: START,CROSSED,EXHAUSTED,SHIFT
  */
 @Serializable
 public enum class PlanReason(public val value: kotlin.String) {
@@ -34,7 +34,10 @@ public enum class PlanReason(public val value: kotlin.String) {
     CROSSED("crossed"),
 
     @SerialName(value = "exhausted")
-    EXHAUSTED("exhausted");
+    EXHAUSTED("exhausted"),
+
+    @SerialName(value = "shift")
+    SHIFT("shift");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

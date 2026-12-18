@@ -81,6 +81,8 @@ pub enum SendDialogueTurnEvent {
     Delta(super::models::TurnDelta),
     #[serde(rename = "notice")]
     Notice(super::models::Notice),
+    #[serde(rename = "topic")]
+    Topic(super::models::DialogueTopic),
     #[serde(rename = "transition")]
     Transition(super::models::DialogueTransition),
     #[serde(rename = "done")]
@@ -154,7 +156,7 @@ pub(crate) const SEND_DIALOGUE_TURN: StreamRoute = StreamRoute {
     path: "/v1/embed/dialogue/turns",
     request_body: Some("DialogueTurnRequest"),
     path_params: &[],
-    events: &["delta", "notice", "transition", "done", "error"],
+    events: &["delta", "notice", "topic", "transition", "done", "error"],
     ends: &[("done", Outcome::End), ("error", Outcome::Raise)],
     resumable: false,
 };

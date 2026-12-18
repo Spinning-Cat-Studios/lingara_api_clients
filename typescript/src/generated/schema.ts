@@ -320,7 +320,7 @@ export interface paths {
         put?: never;
         /**
          * Create a dialogue
-         * @description Saves a new dialogue graph as a draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. An account has at most 20 dialogues.
+         * @description Saves a new dialogue graph as a draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. An account has at most 20 dialogues. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.
          */
         post: operations["createDialogue"];
         delete?: never;
@@ -373,7 +373,7 @@ export interface paths {
         get?: never;
         /**
          * Save a dialogue's draft
-         * @description Replaces the draft, checked against `dialogue.v1` or `dialogue.v2` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`.
+         * @description Replaces the draft, checked against `dialogue.v1`, `dialogue.v2` or `dialogue.v3` and the schema's rules. Send the `draft_version` you last read, or 0 when there is no draft; a stale one is `409 dialogue_conflict`. An adaptive document is refused with `400 dialogue_kind_unavailable` until adaptive dialogues are enabled for your account.
          */
         put: operations["saveDialogueDraft"];
         post?: never;
@@ -422,7 +422,7 @@ export interface paths {
         };
         /**
          * Export a dialogue
-         * @description Answers the stored document (`dialogue.v1` or `dialogue.v2`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.
+         * @description Answers the stored document (`dialogue.v1`, `dialogue.v2` or `dialogue.v3`) in its canonical bytes: the active revision, or the draft with `revision=draft`; `layout=omit` drops every `x-` member. Send the `ETag` back as `If-None-Match` and an unchanged revision is `304`.
          */
         get: operations["exportDialogue"];
         put?: never;
@@ -979,17 +979,25 @@ export interface components {
             may_disclose?: string[];
             /** @description The one outcome the character should drive toward, as plain-language text. The other edges are never shown to it. */
             steer?: string | null;
+            topics?: components["schemas"]["GraphTopic"][];
         };
         GraphEdge: {
             id: string;
             to: string;
             when: string;
         };
+        GraphTopic: {
+            id: string;
+            about: string;
+        };
         FactValue: boolean | number | string;
         /** @description The edge the conversation just crossed. Move your story to `to`. If no edge was crossed, no `transition` is sent; a `transition_unavailable` notice means the check could not run this turn. */
         DialogueTransition: {
             edge: string;
             to: string;
+        };
+        DialogueTopic: {
+            id: string;
         };
         DialoguePlanRequest: {
             document: components["schemas"]["DialogueDefinition"];
@@ -1001,6 +1009,7 @@ export interface components {
             /** @description Topics whose game condition holds now, as your game evaluated them. Fact values are never sent. */
             open_topics?: string[];
             goals_met?: string[];
+            agenda?: string[];
             visited?: components["schemas"]["VisitedBeat"][];
             /** Format: uint16 */
             turns: number;
@@ -1044,7 +1053,7 @@ export interface components {
             topic?: string | null;
         };
         /** @enum {string} */
-        PlanReason: "start" | "crossed" | "exhausted";
+        PlanReason: "start" | "crossed" | "exhausted" | "shift";
         /**
          * @description Why no new plan came back. Keep the frontier you have: `unavailable` means no planner could answer, `timeout` that it took too long, `unparseable` that its answer could not be read, and `rejected` that its plan broke the dialogue's limits.
          * @enum {string}
@@ -1179,7 +1188,7 @@ export interface components {
             ok: boolean;
             verdicts: components["schemas"]["CanvasVerdict"][];
         };
-        /** @description A dialogue.v1 or dialogue.v2 document. */
+        /** @description A dialogue.v1, dialogue.v2 or dialogue.v3 document. */
         DialogueDefinition: Record<string, never>;
         CreateDialogueRequest: {
             name?: string | null;
@@ -1199,10 +1208,10 @@ export interface components {
             draft_version: number;
         };
         /**
-         * @description Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.
+         * @description Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
          * @enum {string}
          */
-        DialogueWarningCode: "checkpoint_unreachable" | "outcome_unreachable" | "predicate_unchecked" | "stance_contradiction" | "steer_weak" | "schema_v2";
+        DialogueWarningCode: "checkpoint_unreachable" | "outcome_unreachable" | "predicate_unchecked" | "stance_contradiction" | "steer_weak" | "schema_v2" | "schema_v3";
         DialogueWarning: {
             code: components["schemas"]["DialogueWarningCode"];
             path: string;
@@ -1457,6 +1466,14 @@ export interface components {
             event: "notice";
             data: components["schemas"]["Notice"];
         };
+        SendDialogueTurnEventTopic: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            event: "topic";
+            data: components["schemas"]["DialogueTopic"];
+        };
         SendDialogueTurnEventTransition: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -1481,7 +1498,7 @@ export interface components {
             event: "error";
             data: components["schemas"]["StreamError"];
         };
-        SendDialogueTurnEvent: components["schemas"]["SendDialogueTurnEventDelta"] | components["schemas"]["SendDialogueTurnEventNotice"] | components["schemas"]["SendDialogueTurnEventTransition"] | components["schemas"]["SendDialogueTurnEventDone"] | components["schemas"]["SendDialogueTurnEventError"];
+        SendDialogueTurnEvent: components["schemas"]["SendDialogueTurnEventDelta"] | components["schemas"]["SendDialogueTurnEventNotice"] | components["schemas"]["SendDialogueTurnEventTopic"] | components["schemas"]["SendDialogueTurnEventTransition"] | components["schemas"]["SendDialogueTurnEventDone"] | components["schemas"]["SendDialogueTurnEventError"];
     };
     responses: {
         /** @description The request was refused. `code` says why, and `error` says it in words. */

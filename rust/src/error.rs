@@ -253,15 +253,18 @@ fn tls_in_chain(err: &(dyn StdError + 'static)) -> bool {
 
 #[allow(unused_variables)] // with neither TLS feature `lib.rs` refuses to compile anyway
 fn is_tls_error(e: &(dyn StdError + 'static)) -> bool {
+    // One `bool` per feature rather than early `return true`s: with one
+    // feature compiled out, those left `if … { return true } false`, which
+    // clippy's needless_bool rejects from 1.100 (ADR 19.12.26d).
     #[cfg(feature = "rustls")]
-    if e.is::<rustls::Error>() {
-        return true;
-    }
+    let rustls = e.is::<rustls::Error>();
+    #[cfg(not(feature = "rustls"))]
+    let rustls = false;
     #[cfg(feature = "native-tls")]
-    if e.is::<native_tls::Error>() {
-        return true;
-    }
-    false
+    let native = e.is::<native_tls::Error>();
+    #[cfg(not(feature = "native-tls"))]
+    let native = false;
+    rustls || native
 }
 
 #[cfg(test)]

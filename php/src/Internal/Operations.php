@@ -294,6 +294,7 @@ final class Operations
                 'events' => [
                     'delta' => ['class' => \Lingara\Stream\SendDialogueTurnEvent\Delta::class, 'data' => \Lingara\Model\TurnDelta::class, 'end' => null],
                     'notice' => ['class' => \Lingara\Stream\SendDialogueTurnEvent\Notice::class, 'data' => \Lingara\Model\Notice::class, 'end' => null],
+                    'topic' => ['class' => \Lingara\Stream\SendDialogueTurnEvent\Topic::class, 'data' => \Lingara\Model\DialogueTopic::class, 'end' => null],
                     'transition' => ['class' => \Lingara\Stream\SendDialogueTurnEvent\Transition::class, 'data' => \Lingara\Model\DialogueTransition::class, 'end' => null],
                     'done' => ['class' => null, 'data' => null, 'end' => 'quiet'],
                     'error' => ['class' => null, 'data' => \Lingara\Model\StreamError::class, 'end' => 'raise'],

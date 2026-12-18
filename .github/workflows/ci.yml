@@ -3,12 +3,16 @@ name: CI
 # Ships with the public repository, so it invokes only make targets the
 # shipped make files define, checks out no submodule, and reads no secret.
 
+# Run by hand only (Actions, or `gh workflow run ci.yml`): the automatic runs
+# are release.yml's, on a version tag.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
+  # Runner DNS blips outlast cargo's default 3 retries (~2 min); 10 rides
+  # out ~5 min with cargo's own backoff and costs nothing when healthy.
+  CARGO_NET_RETRY: 10
 
 jobs:
   check:
@@ -16,7 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       # check-codegen includes the TypeScript codegen check, which needs the
       # package's pinned openapi-typescript.
@@ -63,8 +69,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.91.1"
           components: clippy
       - uses: Swatinem/rust-cache@v2
       # The native-tls feature builds against OpenSSL on Linux.
@@ -92,10 +99,12 @@ jobs:
         tls: [rustls, native-tls]
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - run: rustup toolchain install 1.87 --profile minimal
       - run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
-      - name: Package on stable
+      - name: Package on RUST_TOOLCHAIN
         run: cargo package -p lingara --no-verify
       - name: Build and test the packaged crate on 1.87
         run: |
@@ -126,7 +135,9 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
       # The conformance server is Rust.
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - name: make test-go
         run: make test-go
@@ -165,7 +176,9 @@ jobs:
             25
             17
       # The conformance server is Rust.
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - name: make test-java
         run: make test-java
@@ -197,7 +210,9 @@ jobs:
           bundler-cache: true
           working-directory: ruby
       # The conformance server is Rust.
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - name: make test-ruby
         run: make test-ruby
@@ -233,7 +248,9 @@ jobs:
           ini-values: allow_url_fopen=On
           tools: composer:v2
       # The conformance server is Rust.
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       - name: composer validate
         run: composer validate --strict --working-dir=php
@@ -278,7 +295,9 @@ jobs:
           - { name: bun 1, runtime: bun, node: 22 }
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.91.1"
       - uses: Swatinem/rust-cache@v2
       # Node builds the package on every leg; the harness then runs on the
       # matrix's runtime.

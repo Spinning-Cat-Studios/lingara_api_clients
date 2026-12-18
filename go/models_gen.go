@@ -287,6 +287,7 @@ const (
 	DialogueWarningCodeOutcomeUnreachable    DialogueWarningCode = "outcome_unreachable"
 	DialogueWarningCodePredicateUnchecked    DialogueWarningCode = "predicate_unchecked"
 	DialogueWarningCodeSchemaV2              DialogueWarningCode = "schema_v2"
+	DialogueWarningCodeSchemaV3              DialogueWarningCode = "schema_v3"
 	DialogueWarningCodeStanceContradiction   DialogueWarningCode = "stance_contradiction"
 	DialogueWarningCodeSteerWeak             DialogueWarningCode = "steer_weak"
 )
@@ -301,6 +302,8 @@ func (e DialogueWarningCode) Valid() bool {
 	case DialogueWarningCodePredicateUnchecked:
 		return true
 	case DialogueWarningCodeSchemaV2:
+		return true
+	case DialogueWarningCodeSchemaV3:
 		return true
 	case DialogueWarningCodeStanceContradiction:
 		return true
@@ -498,6 +501,7 @@ func (e PlanReadyStatus) Valid() bool {
 const (
 	PlanReasonCrossed   PlanReason = "crossed"
 	PlanReasonExhausted PlanReason = "exhausted"
+	PlanReasonShift     PlanReason = "shift"
 	PlanReasonStart     PlanReason = "start"
 )
 
@@ -507,6 +511,8 @@ func (e PlanReason) Valid() bool {
 	case PlanReasonCrossed:
 		return true
 	case PlanReasonExhausted:
+		return true
+	case PlanReasonShift:
 		return true
 	case PlanReasonStart:
 		return true
@@ -641,6 +647,21 @@ const (
 func (e SendDialogueTurnEventNoticeEvent) Valid() bool {
 	switch e {
 	case SendDialogueTurnEventNoticeEventNotice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendDialogueTurnEventTopicEvent.
+const (
+	SendDialogueTurnEventTopicEventTopic SendDialogueTurnEventTopicEvent = "topic"
+)
+
+// Valid indicates whether the value is a known member of the SendDialogueTurnEventTopicEvent enum.
+func (e SendDialogueTurnEventTopicEvent) Valid() bool {
+	switch e {
+	case SendDialogueTurnEventTopicEventTopic:
 		return true
 	default:
 		return false
@@ -1250,7 +1271,7 @@ type CreateCanvasRequest struct {
 
 // CreateDialogueRequest defines model for CreateDialogueRequest.
 type CreateDialogueRequest struct {
-	// Definition A dialogue.v1 or dialogue.v2 document.
+	// Definition A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 	Definition DialogueDefinition `json:"definition"`
 	Name       *string            `json:"name,omitempty"`
 }
@@ -1306,17 +1327,17 @@ type Dialogue struct {
 type DialogueActive struct {
 	ActivatedAt time.Time `json:"activated_at"`
 
-	// Definition A dialogue.v1 or dialogue.v2 document.
+	// Definition A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 	Definition DialogueDefinition `json:"definition"`
 	Revision   int32              `json:"revision"`
 }
 
-// DialogueDefinition A dialogue.v1 or dialogue.v2 document.
+// DialogueDefinition A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 type DialogueDefinition = map[string]interface{}
 
 // DialogueDraft defines model for DialogueDraft.
 type DialogueDraft struct {
-	// Definition A dialogue.v1 or dialogue.v2 document.
+	// Definition A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 	Definition   DialogueDefinition `json:"definition"`
 	DraftVersion int32              `json:"draft_version"`
 	Revision     int32              `json:"revision"`
@@ -1348,10 +1369,11 @@ type DialoguePage struct {
 
 // DialoguePlanRequest defines model for DialoguePlanRequest.
 type DialoguePlanRequest struct {
-	Beats   uint16  `json:"beats"`
-	Current *string `json:"current,omitempty"`
+	Agenda  *[]string `json:"agenda,omitempty"`
+	Beats   uint16    `json:"beats"`
+	Current *string   `json:"current,omitempty"`
 
-	// Document A dialogue.v1 or dialogue.v2 document.
+	// Document A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 	Document DialogueDefinition `json:"document"`
 	Frontier *PlanFragment      `json:"frontier,omitempty"`
 	GoalsMet *[]string          `json:"goals_met,omitempty"`
@@ -1380,6 +1402,11 @@ type DialogueSummary struct {
 	Name            string    `json:"name"`
 	NpcCount        int32     `json:"npc_count"`
 	UpdatedAt       time.Time `json:"updated_at"`
+}
+
+// DialogueTopic defines model for DialogueTopic.
+type DialogueTopic struct {
+	ID string `json:"id"`
 }
 
 // DialogueTransition The edge the conversation just crossed. Move your story to `to`. If no edge was crossed, no `transition` is sent; a `transition_unavailable` notice means the check could not run this turn.
@@ -1412,12 +1439,12 @@ type DialogueTurnRequest struct {
 
 // DialogueWarning defines model for DialogueWarning.
 type DialogueWarning struct {
-	// Code Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.
+	// Code Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
 	Code DialogueWarningCode `json:"code"`
 	Path string              `json:"path"`
 }
 
-// DialogueWarningCode Why a saved dialogue warns. `schema_v2`: the revision is stored as `dialogue.v2` and loads only in a kit that reads `dialogue.v2`; a game on an older kit fails to load it.
+// DialogueWarningCode Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
 type DialogueWarningCode string
 
 // Done defines model for Done.
@@ -1552,7 +1579,8 @@ type GraphCheckpoint struct {
 	MayDisclose *[]string `json:"may_disclose,omitempty"`
 
 	// Steer The one outcome the character should drive toward, as plain-language text. The other edges are never shown to it.
-	Steer *string `json:"steer,omitempty"`
+	Steer  *string       `json:"steer,omitempty"`
+	Topics *[]GraphTopic `json:"topics,omitempty"`
 }
 
 // GraphEdge defines model for GraphEdge.
@@ -1560,6 +1588,12 @@ type GraphEdge struct {
 	ID   string `json:"id"`
 	To   string `json:"to"`
 	When string `json:"when"`
+}
+
+// GraphTopic defines model for GraphTopic.
+type GraphTopic struct {
+	About string `json:"about"`
+	ID    string `json:"id"`
 }
 
 // InboundEventAccepted defines model for InboundEventAccepted.
@@ -1765,7 +1799,7 @@ type SaveCanvasDraftRequest struct {
 
 // SaveDialogueDraftRequest defines model for SaveDialogueDraftRequest.
 type SaveDialogueDraftRequest struct {
-	// Definition A dialogue.v1 or dialogue.v2 document.
+	// Definition A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 	Definition   DialogueDefinition `json:"definition"`
 	DraftVersion int32              `json:"draft_version"`
 	Name         *string            `json:"name,omitempty"`
@@ -1806,6 +1840,15 @@ type SendDialogueTurnEventNotice struct {
 
 // SendDialogueTurnEventNoticeEvent defines model for SendDialogueTurnEventNotice.Event.
 type SendDialogueTurnEventNoticeEvent string
+
+// SendDialogueTurnEventTopic defines model for SendDialogueTurnEventTopic.
+type SendDialogueTurnEventTopic struct {
+	Data  DialogueTopic                   `json:"data"`
+	Event SendDialogueTurnEventTopicEvent `json:"event"`
+}
+
+// SendDialogueTurnEventTopicEvent defines model for SendDialogueTurnEventTopic.Event.
+type SendDialogueTurnEventTopicEvent string
 
 // SendDialogueTurnEventTransition defines model for SendDialogueTurnEventTransition.
 type SendDialogueTurnEventTransition struct {
