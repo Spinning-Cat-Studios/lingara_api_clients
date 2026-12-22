@@ -60,9 +60,11 @@ async fn put_and_patch_are_sent_and_paging_ends() {
 
     let read = canvases.get_canvas("c-1").await.unwrap().into_inner();
     let draft = read.draft.expect("a draft");
-    let save = SaveCanvasDraftRequest { definition: draft.definition, draft_version: draft.draft_version, name: None };
+    let save: SaveCanvasDraftRequest =
+        SaveCanvasDraftRequest::builder().definition(draft.definition).draft_version(draft.draft_version).try_into().unwrap();
     canvases.save_canvas_draft("c-1", &save).await.unwrap();
-    canvases.rename_canvas("c-1", &RenameCanvasRequest { name: "Renamed".into() }).await.unwrap();
+    let rename: RenameCanvasRequest = RenameCanvasRequest::builder().name("Renamed").try_into().unwrap();
+    canvases.rename_canvas("c-1", &rename).await.unwrap();
 
     let filters = CanvasFilters { limit: Some(1), kinds: vec!["client".into(), "webhook".into()], ..CanvasFilters::default() };
     let ids: Vec<String> = canvases.page_canvases(filters.clone()).map(|item| item.unwrap().id).collect().await;

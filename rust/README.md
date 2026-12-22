@@ -44,7 +44,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         // .on_deprecation(|d| log::warn!("{d:?}"))      // optional hook
         .build()?;
 
-    let request = VocabRequest { level: 2, source_lang: "en".into(), target_lang: "zh".into(), count: NonZeroU8::new(8) };
+    let request: VocabRequest =
+        VocabRequest::builder().level(2).source_lang("en").target_lang("zh").count(NonZeroU8::new(8)).try_into()?;
     let mut stream = client.generate_vocabulary(&request).await?; // headers in: auth and retries are done
     while let Some(event) = stream.next().await {
         if let GenerateVocabularyEvent::Item(item) = event? {
@@ -84,6 +85,16 @@ and the embed methods (`create_embed_token`, `delete_embed_player`,
 The models are generated from the API's OpenAPI document. Timestamps and ids
 are the server's strings, not `chrono` or `uuid` types. `VocabRequest.count`
 is an `Option<NonZeroU8>`, because the spec bounds it below by 1.
+
+### Building a request
+
+Construct a generated model with `T::builder()`, setting the fields you mean,
+then `.try_into()?`. A field you leave unset takes its default (empty, `None`,
+or the spec's default); a required one you leave unset is a
+`models::error::ConversionError` from `try_into()`, reading `no value supplied
+for <field>`. A struct literal compiles today, but it names every field, so it
+breaks when a later `/v1` version adds an optional one, which the versioning
+rules treat as additive. The builder does not.
 
 ## Errors
 
@@ -241,7 +252,8 @@ A game or website can vouch for its own players: your server mints each
 player a short-lived embed token, and the player's device uses it.
 
 ```rust
-let minted = client.create_embed_token(&EmbedTokenRequest { player_ref: "player-1001".parse()?, scopes: None, origin: None, embed_version: None }).await?;
+let request: EmbedTokenRequest = EmbedTokenRequest::builder().player_ref("player-1001").try_into()?;
+let minted = client.create_embed_token(&request).await?;
 // store minted.subject; hand minted.token.expose_secret() (lgr_et_…) to the device
 ```
 

@@ -91,7 +91,8 @@ fn update_from(value: Value) -> Option<UpdateAvailable> {
         Some(text) => Some(UpdateAvailableMessage::try_from(text).ok()?),
         None => None,
     };
-    Some(UpdateAvailable { deprecated, latest, message })
+    // Every field is set, so the builder cannot fail (ADR 18.12.26r §2).
+    UpdateAvailable::builder().deprecated(deprecated).latest(latest).message(message).try_into().ok()
 }
 
 /// `Some(None)` for JSON `null`, `Some(Some(_))` for a string, `None` for

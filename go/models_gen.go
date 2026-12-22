@@ -1382,10 +1382,11 @@ type DialoguePlanRequest struct {
 	Npc      string             `json:"npc"`
 
 	// OpenTopics Topics whose game condition holds now, as your game evaluated them. Fact values are never sent.
-	OpenTopics *[]string      `json:"open_topics,omitempty"`
-	Reason     PlanReason     `json:"reason"`
-	Turns      uint16         `json:"turns"`
-	Visited    *[]VisitedBeat `json:"visited,omitempty"`
+	OpenTopics  *[]string      `json:"open_topics,omitempty"`
+	PlayerTopic *string        `json:"player_topic,omitempty"`
+	Reason      PlanReason     `json:"reason"`
+	Turns       uint16         `json:"turns"`
+	Visited     *[]VisitedBeat `json:"visited,omitempty"`
 }
 
 // DialogueRule Which check a `dialogue_invalid` or `dialogue_graph_invalid` refusal failed, beside its `path`.

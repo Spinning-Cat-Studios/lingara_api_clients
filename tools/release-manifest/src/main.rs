@@ -12,7 +12,7 @@ const USAGE: &str = "usage: release-manifest <subcommand>
                   artefact <id> <tag> | install-line <id> <tag> | spec-line
                   check-current [--registry <path>] <versions.json>
                   gem-version <semver> | probe <id> <tag>
-  publish checks: check-publish | check-changelog";
+  publish checks: check-publish | check-changelog | check-entries";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -62,6 +62,7 @@ fn with_release(release: &Release, words: &[&str]) -> Result<String, Fail> {
         },
         ["check-publish"] => verdict(publish::check_publish(release)?, "languages.toml, the allowlist and snapshot.toml agree"),
         ["check-changelog"] => verdict(changelog::check_changelog(release)?, "changelog/unreleased.md names its spec and every new language"),
+        ["check-entries"] => verdict(changelog::check_entries(&release.root)?, "changelog/unreleased.md has at least one entry"),
         _ => Err(Fail::input(USAGE)),
     }
 }

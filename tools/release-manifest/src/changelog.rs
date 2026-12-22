@@ -56,6 +56,17 @@ pub fn check_changelog(release: &Release) -> Result<Vec<String>, Fail> {
     Ok(findings)
 }
 
+/// `check-entries` (ADR 19.12.26c §1): at least one line whose `trim_start`
+/// begins with `- ` — scs-snapshot's `validate_entries` rule, restated so the
+/// driver's `release-precheck` can fail before the bump rather than in publish.
+pub fn check_entries(root: &Path) -> Result<Vec<String>, Fail> {
+    let unreleased = read(root, UNRELEASED)?;
+    if unreleased.lines().any(|l| l.trim_start().starts_with("- ")) {
+        return Ok(Vec::new());
+    }
+    Ok(vec![format!("{UNRELEASED}: no entry — add a \"- \" bullet under a ### category")])
+}
+
 fn git(root: &Path, args: &[&str]) -> Result<std::process::Output, Fail> {
     Command::new("git").arg("-C").arg(root).args(args).output().map_err(|e| Fail::input(format!("git: {e}")))
 }

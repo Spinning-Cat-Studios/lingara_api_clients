@@ -26,5 +26,6 @@ describe("package.json", () => {
     const config = new URL("../../eslint.config.mjs", import.meta.url).href;
     const { BUDGETS } = (await import(config)) as { BUDGETS: unknown };
     expect(BUDGETS).toEqual({ warnLines: 300, maxLines: 600, maxLinesPerFunction: 50, complexity: 10, maxParams: 5 });
-  });
+    // The import loads all of ESLint: over 5 s from a cold disk cache.
+  }, 30_000);
 });

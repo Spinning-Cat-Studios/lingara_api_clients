@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::process::Command;
 
-use crate::changelog::{UNRELEASED, check_changelog, names, spec_line};
+use crate::changelog::{UNRELEASED, check_changelog, check_entries, names, spec_line};
 use crate::manifest_tests::{LANGUAGES, fixture, load, write};
 
 const SOURCE: &str = "backend@0123456789abcdef0123456789abcdef01234567";
@@ -83,4 +83,32 @@ fn names_matches_whole_words_only() {
     assert!(names("- go.", "go"));
     assert!(!names("- A faster algorithm", "go"));
     assert!(!names("- gopher", "go"));
+}
+
+/// The empty template: headings, an HTML comment and the spec line, no bullet.
+/// Mirrors scs-snapshot's `validate_entries` (`src/validation/changelog/mod.rs`).
+const TEMPLATE: &str = "# Unreleased\n\n<!-- - not an entry -->\nGenerated from Lingara API x (supported) at spec y.\n\n### Added\n\n### Fixed\n";
+
+// 19.12.26c AC1
+/// The empty template yields exactly one finding, mirroring scs-snapshot's
+/// `validate_entries` refusal.
+#[test]
+fn check_entries_refuses_the_empty_template() {
+    let dir = fixture();
+    write(dir.path(), UNRELEASED, TEMPLATE);
+    let findings = check_entries(dir.path()).unwrap();
+    assert_eq!(findings.len(), 1, "{findings:?}");
+    assert!(findings[0].contains("no entry"));
+}
+
+// 19.12.26c AC2
+/// One `- ` bullet at any indentation satisfies the rule, as `trim_start` does
+/// in scs-snapshot's `validate_entries`.
+#[test]
+fn check_entries_accepts_one_bullet() {
+    let dir = fixture();
+    write(dir.path(), UNRELEASED, &format!("{TEMPLATE}- The spec sync.\n"));
+    assert_eq!(check_entries(dir.path()).unwrap(), Vec::<String>::new());
+    write(dir.path(), UNRELEASED, &format!("{TEMPLATE}    - Indented.\n"));
+    assert_eq!(check_entries(dir.path()).unwrap(), Vec::<String>::new());
 }

@@ -10,7 +10,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // lingara:begin renameDialogue
     use lingara::models::RenameDialogueRequest;
 
-    let request = RenameDialogueRequest { name: "Night market keepers".into() };
+    let request: RenameDialogueRequest = RenameDialogueRequest::builder().name("Night market keepers").try_into()?;
     let renamed = client.dialogues().rename_dialogue(dialogue_id, &request).await?;
     println!("{}", renamed.name);
     // lingara:end

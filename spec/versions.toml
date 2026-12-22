@@ -186,8 +186,23 @@ at = "2026-12-18T08:20:29Z"
 [[version]]
 id = "2026-12-festive-robin"
 minted_at = "2026-12-18T08:20:29Z"
-state = "development"
+state = "supported"
+spec_sha256 = "9156a740a5c2fb68f5effb59344de396ff985f1623dc6f2f1d9df0e87dac45a8"
+asyncapi_sha256 = "87a0f804fba04fa95720e13edae48c52c3c61bab2caf2528e47a80defdf7c360"
 
 [[version.history]]
 state = "development"
 at = "2026-12-18T08:20:29Z"
+
+[[version.history]]
+state = "supported"
+at = "2026-12-21T23:38:45Z"
+
+[[version]]
+id = "2026-12-saved-koi"
+minted_at = "2026-12-21T23:38:45Z"
+state = "development"
+
+[[version.history]]
+state = "development"
+at = "2026-12-21T23:38:45Z"

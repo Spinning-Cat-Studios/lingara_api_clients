@@ -1010,6 +1010,7 @@ export interface components {
             open_topics?: string[];
             goals_met?: string[];
             agenda?: string[];
+            player_topic?: string | null;
             visited?: components["schemas"]["VisitedBeat"][];
             /** Format: uint16 */
             turns: number;

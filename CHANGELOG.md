@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.3.0-alpha.5 — 2026-12-22
+
+
+Generated from Lingara API 2026-12-saved-koi (development) at spec backend@ac9d5a5a9eacaffd38168ac53876b4a165f272f0.
+
+### Added
+
+### Changed
+
+### Fixed
+
+- `make test-go` works from a published checkout: the toolchain check it runs first, `tools/check-go-toolchain.sh`, now ships with the repository.
+
+### Removed
+
+## v0.3.0-alpha.4 — 2026-12-22
+
+
+Generated from Lingara API 2026-12-saved-koi (development) at spec backend@ac9d5a5a9eacaffd38168ac53876b4a165f272f0.
+
+### Added
+
+- Rust: every generated model has `builder()`; snippets use it, so an optional field a later `/v1` version adds breaks no snippet (ADR 18.12.26r).
+- `make test-go` checks first that `go` and `GOROOT` are the same Go release, and says so in one line when they are not (ADR 18.12.26r).
+
+### Changed
+
+### Fixed
+
+### Removed
+
 ## v0.3.0-alpha.3 — 2026-12-19
 
 

@@ -18,7 +18,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "edges": [{ "id": "thanked", "to": "success", "when": "the player says thank you" }] }],
         "facts": [],
     }))?;
-    let request = CreateDialogueRequest { definition, name: Some("Night market".into()) };
+    let request: CreateDialogueRequest =
+        CreateDialogueRequest::builder().definition(definition).name(Some("Night market".to_owned())).try_into()?;
     let created = client.dialogues().create_dialogue(&request).await?;
     println!("{} draft {:?}", created.id, created.draft.as_ref().map(|d| d.draft_version));
     for w in &created.warnings {

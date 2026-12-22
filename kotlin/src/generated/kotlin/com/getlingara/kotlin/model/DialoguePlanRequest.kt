@@ -38,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param openTopics Topics whose game condition holds now, as your game evaluated them. Fact values are never sent.
  * @param goalsMet 
  * @param agenda 
+ * @param playerTopic 
  * @param visited 
  * @param history 
  */
@@ -78,6 +79,9 @@ public data class DialoguePlanRequest (
 
     @SerialName(value = "agenda")
     val agenda: kotlin.collections.List<kotlin.String>? = null,
+
+    @SerialName(value = "player_topic")
+    val playerTopic: kotlin.String? = null,
 
     @SerialName(value = "visited")
     val visited: kotlin.collections.List<VisitedBeat>? = null,

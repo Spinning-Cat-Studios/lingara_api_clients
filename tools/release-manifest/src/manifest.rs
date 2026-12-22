@@ -9,6 +9,10 @@
 //! ADR 22.10.26r continues the numbering for the CLI, under the same rule:
 //! a list-valued `uploaded` (W8), `binary` (W9) and `kind = "line"` (W10).
 //! The per-entry findings live in `manifest/entry.rs`.
+//!
+//! ADR 19.12.26f widens it once more, under the same rule: an optional
+//! top-level `gradle_cache = true` turns on `manifest/gradle_cache.rs`'s
+//! release.yml rules; a file without the key checks exactly as before.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -18,6 +22,9 @@ use serde::Deserialize;
 use crate::{Fail, version};
 
 mod entry;
+mod gradle_cache;
+#[cfg(test)]
+mod gradle_cache_tests;
 
 pub const LANGUAGES: &str = "languages.toml";
 pub const RELEASE_WORKFLOW: &str = ".github/workflows/release.yml";
@@ -59,6 +66,9 @@ struct LanguagesFile {
     /// W7: `{version}` templates `verify.assets` holds beside the `uploaded` names.
     #[serde(default)]
     extra_assets: Vec<String>,
+    /// ADR 19.12.26f: hold release.yml to the dry-run → publish-maven Gradle cache.
+    #[serde(default)]
+    gradle_cache: bool,
     #[serde(default)]
     language: Vec<Language>,
 }
@@ -158,6 +168,7 @@ pub struct Release {
     pub text: String,
     pub registries: Option<Vec<String>>,
     pub extra_assets: Vec<String>,
+    pub gradle_cache: bool,
 }
 
 impl Release {
@@ -172,6 +183,7 @@ impl Release {
             text,
             registries: file.registries,
             extra_assets: file.extra_assets,
+            gradle_cache: file.gradle_cache,
         })
     }
 
@@ -211,6 +223,7 @@ pub fn check(release: &Release) -> Vec<String> {
         findings.extend(licence_finding(&release.root, lang, licence.as_deref()));
     }
     findings.extend(version::npm_pin_findings(release, &workflow));
+    findings.extend(gradle_cache::findings(release, &workflow));
     findings.extend(version::version_findings(release));
     findings
 }

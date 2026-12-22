@@ -9,11 +9,11 @@ namespace Lingara;
 final class Version
 {
     /** This library's released version, SemVer, sent in every User-Agent (K6). */
-    public const VERSION = '0.3.0-alpha.3';
+    public const VERSION = '0.3.0-alpha.5';
 
     /**
      * The /v1 version this library's models were generated from. A response
      * served under another version logs one warning per version id.
      */
-    public const GENERATED_FOR_VERSION = '2026-11-current-crayfish';
+    public const GENERATED_FOR_VERSION = '2026-12-festive-robin';
 }

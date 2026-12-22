@@ -41,7 +41,7 @@ STATICCHECK := $(GO) run honnef.co/go/tools/cmd/staticcheck@v0.8.2
 
 CONFORMANCE_CMD_go = $(GO_HARNESS)
 
-.PHONY: codegen-go check-codegen-go test-go lint-go help-go $(GO_HARNESS)
+.PHONY: codegen-go check-codegen-go test-go lint-go help-go check-go-toolchain check-go-toolchain-test $(GO_HARNESS)
 
 # Writes the five *_gen.go files into $(1): oapi-codegen's models (it writes
 # to stdout with no `output` key), then go/codegen's four (events_gen.go is
@@ -68,7 +68,7 @@ check-codegen-go:
 
 ## gofmt and vet over the four modules; the library's and the generator's
 ## unit tests under the race detector.
-test-go:
+test-go: check-go-toolchain
 	@unformatted=$$($(GOFMT) -l $(GO_MODULES)); \
 	if [ -n "$$unformatted" ]; then echo "✗ gofmt -l:"; echo "$$unformatted"; exit 1; fi
 	@for m in $(GO_MODULES); do echo "go vet: $$m"; $(GO) -C $$m vet ./... || exit 1; done
@@ -97,3 +97,11 @@ help-go:
 	@echo "  make conformance-go      - The harness against every case"
 
 HELP_SECTIONS += go
+
+## Fails when `go` and GOROOT are two different Go releases (ADR 18.12.26r §3).
+check-go-toolchain:
+	@sh tools/check-go-toolchain.sh $(GO)
+
+## The check against a stub `go`, matching and not (ADR 18.12.26r AC9).
+check-go-toolchain-test:
+	@sh tools/check-go-toolchain-test.sh

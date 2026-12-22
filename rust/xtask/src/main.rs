@@ -19,6 +19,9 @@
 mod events;
 mod streams;
 
+#[cfg(test)]
+mod builders_tests;
+
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -118,7 +121,9 @@ fn models(view: &Value, streams: &[Stream]) -> Result<String, String> {
         defs.push((name.clone(), schema));
     }
     let mut settings = TypeSpaceSettings::default();
-    settings.with_struct_builder(false);
+    // Builders on (ADR 18.12.26r §1): `T::builder()` leaves an optional field
+    // at its default, so an additive /v1 field breaks no caller that uses it.
+    settings.with_struct_builder(true);
     let mut space = TypeSpace::new(&settings);
     space.add_ref_types(defs).map_err(|e| format!("typify: {e}"))?;
     render(space.to_stream())

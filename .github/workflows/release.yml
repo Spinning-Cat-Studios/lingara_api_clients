@@ -241,6 +241,9 @@ jobs:
           java-version: '17'
       - if: matrix.registry == 'maven'
         name: Sign with an ephemeral key and check the file repository
+        # ADR 19.12.26f §1: a Gradle home per language, saved below.
+        env:
+          GRADLE_USER_HOME: ${{ runner.temp }}/gradle-${{ matrix.id }}
         run: |
           export GNUPGHOME="$(mktemp -d)"
           gpg --batch --pinentry-mode loopback --passphrase 'dry-run' \
@@ -258,6 +261,18 @@ jobs:
             done
             gpg --batch --verify "$file.asc" "$file"
           done
+      # ADR 19.12.26f §1: publish-maven restores this instead of downloading
+      # Gradle and the dependency graph again. Keyed to the run: a tag-only
+      # repository cannot read another tag's cache, and a re-run keeps run_id.
+      - if: matrix.registry == 'maven'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/gradle-${{ matrix.id }}/wrapper/dists
+            ${{ runner.temp }}/gradle-${{ matrix.id }}/caches/modules-2
+            !${{ runner.temp }}/gradle-${{ matrix.id }}/caches/modules-2/*.lock
+            !${{ runner.temp }}/gradle-${{ matrix.id }}/caches/modules-2/gc.properties
+          key: gradle-${{ matrix.id }}-${{ github.run_id }}
 
   github-release:
     name: GitHub Release
@@ -437,6 +452,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      # ADR 19.12.26f §2: read-only. This job holds the release secrets and
+      # never writes a cache; a miss falls back to the network, as before.
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/gradle-java/wrapper/dists
+            ${{ runner.temp }}/gradle-java/caches/modules-2
+            !${{ runner.temp }}/gradle-java/caches/modules-2/*.lock
+            !${{ runner.temp }}/gradle-java/caches/modules-2/gc.properties
+          key: gradle-java-${{ github.run_id }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/gradle-kotlin/wrapper/dists
+            ${{ runner.temp }}/gradle-kotlin/caches/modules-2
+            !${{ runner.temp }}/gradle-kotlin/caches/modules-2/*.lock
+            !${{ runner.temp }}/gradle-kotlin/caches/modules-2/gc.properties
+          key: gradle-kotlin-${{ github.run_id }}
       # Signs and uploads only the projects whose probe is 404 (Generator ADR
       # 23.10.26a §2). Unlike Central, R2 accepts an overwrite, so "written
       # once" rests on this probe: it reads maven.getlingara.com through an
@@ -453,7 +486,8 @@ jobs:
           for id in $(release-manifest langs); do
             case "$id" in java|kotlin) ;; *) continue ;; esac
             if [ "$(sh tools/release-manifest/probe.sh "$id" "$TAG")" = absent ]; then
-              ./gradlew ":$id:publishAllPublicationsToLingaraRepository" \
+              # ADR 19.12.26f §2: the home its restore step above filled.
+              GRADLE_USER_HOME="$RUNNER_TEMP/gradle-$id" ./gradlew ":$id:publishAllPublicationsToLingaraRepository" \
                 -Dorg.gradle.s3.endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
             fi
           done

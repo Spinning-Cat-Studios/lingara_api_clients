@@ -16,7 +16,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use lingara::models::SaveCanvasDraftRequest;
 
     let canvases = client.canvases();
-    let request = SaveCanvasDraftRequest { definition, draft_version, name: None };
+    let request: SaveCanvasDraftRequest =
+        SaveCanvasDraftRequest::builder().definition(definition).draft_version(draft_version).try_into()?;
     match canvases.save_canvas_draft(canvas_id, &request).await {
         Ok(saved) => println!("saved; the next save sends {:?}", saved.draft.as_ref().map(|d| d.draft_version)),
         Err(Error::Api(e)) if e.code == "canvas_conflict" => {

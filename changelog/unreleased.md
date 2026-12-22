@@ -2,7 +2,7 @@
 <!-- Only include categories that have entries. -->
 <!-- This file is promoted to a versioned file on publish. -->
 
-Generated from Lingara API 2026-12-festive-robin (development) at spec backend@911796dfd667d6f5f5e944c4e0388a3c9895131d.
+Generated from Lingara API 2026-12-saved-koi (development) at spec backend@ac9d5a5a9eacaffd38168ac53876b4a165f272f0.
 
 ### Added
 

@@ -71,9 +71,11 @@ async fn put_and_patch_are_sent_the_export_reads_both_arms_and_paging_ends() {
 
     let read = dialogues.get_dialogue("d-1").await.unwrap().into_inner();
     let draft = read.draft.expect("a draft");
-    let save = SaveDialogueDraftRequest { definition: draft.definition, draft_version: draft.draft_version, name: None };
+    let save: SaveDialogueDraftRequest =
+        SaveDialogueDraftRequest::builder().definition(draft.definition).draft_version(draft.draft_version).try_into().unwrap();
     dialogues.save_dialogue_draft("d-1", &save).await.unwrap();
-    dialogues.rename_dialogue("d-1", &RenameDialogueRequest { name: "Renamed".into() }).await.unwrap();
+    let rename: RenameDialogueRequest = RenameDialogueRequest::builder().name("Renamed").try_into().unwrap();
+    dialogues.rename_dialogue("d-1", &rename).await.unwrap();
 
     let draft_omit = ExportDialogueOptions { revision: Some("draft".into()), layout: Some("omit".into()), if_none_match: None };
     let exported = dialogues.export_dialogue("d-1", &draft_omit).await.unwrap().into_inner();

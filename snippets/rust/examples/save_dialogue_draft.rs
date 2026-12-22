@@ -17,7 +17,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use lingara::models::SaveDialogueDraftRequest;
 
     let dialogues = client.dialogues();
-    let request = SaveDialogueDraftRequest { definition, draft_version, name: None };
+    let request: SaveDialogueDraftRequest =
+        SaveDialogueDraftRequest::builder().definition(definition).draft_version(draft_version).try_into()?;
     match dialogues.save_dialogue_draft(dialogue_id, &request).await {
         Ok(saved) => println!("saved; the next save sends {:?}", saved.draft.as_ref().map(|d| d.draft_version)),
         Err(Error::Api(e)) if e.code == "dialogue_conflict" => {

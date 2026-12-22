@@ -14,7 +14,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use lingara::models::{GenerateVocabularyEvent, VocabRequest};
     use std::num::NonZeroU8;
 
-    let request = VocabRequest { level: 2, source_lang: "en".into(), target_lang: "zh".into(), count: NonZeroU8::new(8) };
+    let request: VocabRequest =
+        VocabRequest::builder().level(2).source_lang("en").target_lang("zh").count(NonZeroU8::new(8)).try_into()?;
     let mut stream = client.generate_vocabulary(&request).await?;
     while let Some(event) = stream.next().await {
         if let GenerateVocabularyEvent::Item(item) = event? {

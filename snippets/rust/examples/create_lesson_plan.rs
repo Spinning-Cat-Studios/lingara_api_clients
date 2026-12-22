@@ -9,12 +9,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // lingara:begin createLessonPlan
     use lingara::models::{CreateLessonPlanEvent, LessonPlanCreateRequest};
 
-    let request = LessonPlanCreateRequest {
-        context: "ordering at a night market".into(),
-        source_lang: "en".into(),
-        target_lang: "zh".into(),
-        level: 2,
-    };
+    let request: LessonPlanCreateRequest = LessonPlanCreateRequest::builder()
+        .context("ordering at a night market")
+        .source_lang("en")
+        .target_lang("zh")
+        .level(2)
+        .try_into()?;
     let mut stream = client.create_lesson_plan(&request).await?;
     while let Some(event) = stream.next().await {
         match event? {

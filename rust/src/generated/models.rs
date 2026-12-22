@@ -9,11 +9,21 @@ pub struct ActivateCanvasRequest {
     pub objects: ::std::collections::HashMap<::std::string::String, CanvasObjectRef>,
     pub outcome: CanvasActivationOutcome,
 }
+impl ActivateCanvasRequest {
+    pub fn builder() -> builder::ActivateCanvasRequest {
+        Default::default()
+    }
+}
 ///`ActivateDialogueRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct ActivateDialogueRequest {
     pub draft_version: i32,
+}
+impl ActivateDialogueRequest {
+    pub fn builder() -> builder::ActivateDialogueRequest {
+        Default::default()
+    }
 }
 ///`AllowanceRow`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -25,6 +35,11 @@ pub struct AllowanceRow {
     pub reset_at: ::std::option::Option<i64>,
     pub used: u32,
     pub window: ::std::string::String,
+}
+impl AllowanceRow {
+    pub fn builder() -> builder::AllowanceRow {
+        Default::default()
+    }
 }
 ///`AppContextSlice`
 #[derive(
@@ -95,11 +110,21 @@ pub struct AppDisabledData {
     pub client_id: ::std::string::String,
     pub install_id: ::std::string::String,
 }
+impl AppDisabledData {
+    pub fn builder() -> builder::AppDisabledData {
+        Default::default()
+    }
+}
 ///`AppEnabledData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AppEnabledData {
     pub client_id: ::std::string::String,
     pub install_id: ::std::string::String,
+}
+impl AppEnabledData {
+    pub fn builder() -> builder::AppEnabledData {
+        Default::default()
+    }
 }
 ///`AppInstalledData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -109,11 +134,21 @@ pub struct AppInstalledData {
     pub install_id: ::std::string::String,
     pub tutor_note: bool,
 }
+impl AppInstalledData {
+    pub fn builder() -> builder::AppInstalledData {
+        Default::default()
+    }
+}
 ///`AppUninstalledData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AppUninstalledData {
     pub client_id: ::std::string::String,
     pub install_id: ::std::string::String,
+}
+impl AppUninstalledData {
+    pub fn builder() -> builder::AppUninstalledData {
+        Default::default()
+    }
 }
 ///`AtomKind`
 #[derive(
@@ -202,6 +237,11 @@ pub struct Beat {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub topic: ::std::option::Option<::std::string::String>,
 }
+impl Beat {
+    pub fn builder() -> builder::Beat {
+        Default::default()
+    }
+}
 ///`Canvas`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Canvas {
@@ -213,6 +253,11 @@ pub struct Canvas {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub updated_at: ::std::string::String,
+}
+impl Canvas {
+    pub fn builder() -> builder::Canvas {
+        Default::default()
+    }
 }
 ///`CanvasActivationOutcome`
 #[derive(
@@ -277,6 +322,11 @@ pub struct CanvasActive {
     pub objects: ::std::collections::HashMap<::std::string::String, CanvasObjectRef>,
     pub revision: i32,
 }
+impl CanvasActive {
+    pub fn builder() -> builder::CanvasActive {
+        Default::default()
+    }
+}
 ///A canvas: its nodes and the edges between them. `fields` is the editor's own state; the dry-run, not this schema, judges content.
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CanvasDefinition {
@@ -284,6 +334,11 @@ pub struct CanvasDefinition {
     pub edges: ::std::vec::Vec<CanvasEdge>,
     pub nodes: ::std::vec::Vec<CanvasNode>,
     pub schema: ::std::num::NonZeroU16,
+}
+impl CanvasDefinition {
+    pub fn builder() -> builder::CanvasDefinition {
+        Default::default()
+    }
 }
 ///`CanvasDraft`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -293,11 +348,21 @@ pub struct CanvasDraft {
     pub objects: ::std::collections::HashMap<::std::string::String, CanvasObjectRef>,
     pub revision: i32,
 }
+impl CanvasDraft {
+    pub fn builder() -> builder::CanvasDraft {
+        Default::default()
+    }
+}
 ///`CanvasDryRun`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CanvasDryRun {
     pub ok: bool,
     pub verdicts: ::std::vec::Vec<CanvasVerdict>,
+}
+impl CanvasDryRun {
+    pub fn builder() -> builder::CanvasDryRun {
+        Default::default()
+    }
 }
 ///`CanvasEdge`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -305,12 +370,22 @@ pub struct CanvasEdge {
     pub from: ::std::string::String,
     pub to: ::std::string::String,
 }
+impl CanvasEdge {
+    pub fn builder() -> builder::CanvasEdge {
+        Default::default()
+    }
+}
 ///`CanvasMadeObject`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CanvasMadeObject {
     pub handle: ::std::string::String,
     pub id: ::std::string::String,
     pub kind: CanvasNodeKind,
+}
+impl CanvasMadeObject {
+    pub fn builder() -> builder::CanvasMadeObject {
+        Default::default()
+    }
 }
 ///`CanvasNode`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -328,6 +403,11 @@ pub struct CanvasNode {
     pub script: ::std::option::Option<CanvasNodeScript>,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub script_name: ::std::option::Option<::std::string::String>,
+}
+impl CanvasNode {
+    pub fn builder() -> builder::CanvasNode {
+        Default::default()
+    }
 }
 ///`CanvasNodeKind`
 #[derive(
@@ -452,6 +532,11 @@ impl<'de> ::serde::Deserialize<'de> for CanvasNodeScript {
 pub struct CanvasObjectRef {
     pub id: ::std::string::String,
 }
+impl CanvasObjectRef {
+    pub fn builder() -> builder::CanvasObjectRef {
+        Default::default()
+    }
+}
 ///`CanvasPage`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CanvasPage {
@@ -461,6 +546,11 @@ pub struct CanvasPage {
     pub next_cursor: ::std::option::Option<::std::string::String>,
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub total: ::std::option::Option<i64>,
+}
+impl CanvasPage {
+    pub fn builder() -> builder::CanvasPage {
+        Default::default()
+    }
 }
 ///`CanvasParam`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -495,6 +585,11 @@ pub struct CanvasPlan {
     pub ops: ::std::vec::Vec<
         ::serde_json::Map<::std::string::String, ::serde_json::Value>,
     >,
+}
+impl CanvasPlan {
+    pub fn builder() -> builder::CanvasPlan {
+        Default::default()
+    }
 }
 ///`CanvasRecipe`
 #[derive(
@@ -575,6 +670,11 @@ pub struct CanvasSummary {
     pub scopes: ::std::vec::Vec<::std::string::String>,
     pub updated_at: ::std::string::String,
 }
+impl CanvasSummary {
+    pub fn builder() -> builder::CanvasSummary {
+        Default::default()
+    }
+}
 ///`CanvasVerdict`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -593,6 +693,11 @@ pub struct CanvasVerdict {
     pub note: ::std::option::Option<::std::string::String>,
     pub op: ::std::string::String,
     pub verdict: CanvasVerdictKind,
+}
+impl CanvasVerdict {
+    pub fn builder() -> builder::CanvasVerdict {
+        Default::default()
+    }
 }
 ///No `would_replace`: a changed webhook endpoint becomes a new version, so it is `would_update`.
 #[derive(
@@ -663,6 +768,11 @@ pub struct CreateCanvasRequest {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub recipe: ::std::option::Option<CanvasRecipe>,
 }
+impl CreateCanvasRequest {
+    pub fn builder() -> builder::CreateCanvasRequest {
+        Default::default()
+    }
+}
 ///`CreateDialogueRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -670,6 +780,11 @@ pub struct CreateDialogueRequest {
     pub definition: DialogueDefinition,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
+}
+impl CreateDialogueRequest {
+    pub fn builder() -> builder::CreateDialogueRequest {
+        Default::default()
+    }
 }
 ///`Dialogue`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -684,12 +799,22 @@ pub struct Dialogue {
     pub updated_at: ::std::string::String,
     pub warnings: ::std::vec::Vec<DialogueWarning>,
 }
+impl Dialogue {
+    pub fn builder() -> builder::Dialogue {
+        Default::default()
+    }
+}
 ///`DialogueActive`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DialogueActive {
     pub activated_at: ::std::string::String,
     pub definition: DialogueDefinition,
     pub revision: i32,
+}
+impl DialogueActive {
+    pub fn builder() -> builder::DialogueActive {
+        Default::default()
+    }
 }
 ///A dialogue.v1, dialogue.v2 or dialogue.v3 document.
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -724,11 +849,21 @@ pub struct DialogueDraft {
     pub draft_version: i32,
     pub revision: i32,
 }
+impl DialogueDraft {
+    pub fn builder() -> builder::DialogueDraft {
+        Default::default()
+    }
+}
 ///`DialogueEntry`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DialogueEntry {
     pub speaker: Speaker,
     pub text: DialogueEntryText,
+}
+impl DialogueEntry {
+    pub fn builder() -> builder::DialogueEntry {
+        Default::default()
+    }
 }
 ///`DialogueEntryText`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -799,6 +934,11 @@ pub struct DialogueNpc {
     pub name: DialogueNpcName,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub persona: ::std::option::Option<DialogueNpcPersona>,
+}
+impl DialogueNpc {
+    pub fn builder() -> builder::DialogueNpc {
+        Default::default()
+    }
 }
 ///`DialogueNpcName`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -922,6 +1062,11 @@ pub struct DialoguePage {
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub next_cursor: ::std::option::Option<::std::string::String>,
 }
+impl DialoguePage {
+    pub fn builder() -> builder::DialoguePage {
+        Default::default()
+    }
+}
 ///`DialoguePlanRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -943,10 +1088,17 @@ pub struct DialoguePlanRequest {
     ///Topics whose game condition holds now, as your game evaluated them. Fact values are never sent.
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub open_topics: ::std::vec::Vec<::std::string::String>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub player_topic: ::std::option::Option<DialoguePlanRequestPlayerTopic>,
     pub reason: PlanReason,
     pub turns: u16,
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub visited: ::std::vec::Vec<VisitedBeat>,
+}
+impl DialoguePlanRequest {
+    pub fn builder() -> builder::DialoguePlanRequest {
+        Default::default()
+    }
 }
 ///`DialoguePlanRequestCurrent`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -1051,6 +1203,63 @@ impl ::std::convert::TryFrom<::std::string::String> for DialoguePlanRequestNpc {
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DialoguePlanRequestNpc {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///`DialoguePlanRequestPlayerTopic`
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct DialoguePlanRequestPlayerTopic(::std::string::String);
+impl ::std::ops::Deref for DialoguePlanRequestPlayerTopic {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<DialoguePlanRequestPlayerTopic> for ::std::string::String {
+    fn from(value: DialoguePlanRequestPlayerTopic) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for DialoguePlanRequestPlayerTopic {
+    type Err = self::error::ConversionError;
+    fn from_str(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 48usize {
+            return Err("longer than 48 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for DialoguePlanRequestPlayerTopic {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for DialoguePlanRequestPlayerTopic {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for DialoguePlanRequestPlayerTopic {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -1212,16 +1421,31 @@ pub struct DialogueSummary {
     pub npc_count: i32,
     pub updated_at: ::std::string::String,
 }
+impl DialogueSummary {
+    pub fn builder() -> builder::DialogueSummary {
+        Default::default()
+    }
+}
 ///`DialogueTopic`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DialogueTopic {
     pub id: ::std::string::String,
+}
+impl DialogueTopic {
+    pub fn builder() -> builder::DialogueTopic {
+        Default::default()
+    }
 }
 ///The edge the conversation just crossed. Move your story to `to`. If no edge was crossed, no `transition` is sent; a `transition_unavailable` notice means the check could not run this turn.
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DialogueTransition {
     pub edge: ::std::string::String,
     pub to: ::std::string::String,
+}
+impl DialogueTransition {
+    pub fn builder() -> builder::DialogueTransition {
+        Default::default()
+    }
 }
 ///`DialogueTurnRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -1247,6 +1471,11 @@ pub struct DialogueTurnRequest {
     pub scene: ::std::option::Option<DialogueTurnRequestScene>,
     pub source_lang: ::std::string::String,
     pub target_lang: ::std::string::String,
+}
+impl DialogueTurnRequest {
+    pub fn builder() -> builder::DialogueTurnRequest {
+        Default::default()
+    }
 }
 ///`DialogueTurnRequestLine`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -1368,6 +1597,11 @@ pub struct DialogueWarning {
     pub code: DialogueWarningCode,
     pub path: ::std::string::String,
 }
+impl DialogueWarning {
+    pub fn builder() -> builder::DialogueWarning {
+        Default::default()
+    }
+}
 ///Why a saved dialogue warns. `schema_v2` / `schema_v3`: the revision is stored as `dialogue.v2` / `dialogue.v3` and loads only in a kit that reads `dialogue.v2` / `dialogue.v3`; a game on an older kit fails to load it.
 #[derive(
     ::serde::Deserialize,
@@ -1484,6 +1718,11 @@ pub struct EmbedPlayerLink {
     ///The account's `lgr_sub_`: what this player's events carry from now on.
     pub subject: ::std::string::String,
 }
+impl EmbedPlayerLink {
+    pub fn builder() -> builder::EmbedPlayerLink {
+        Default::default()
+    }
+}
 ///`EmbedToken`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct EmbedToken {
@@ -1498,6 +1737,11 @@ pub struct EmbedToken {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub update_available: ::std::option::Option<UpdateAvailable>,
 }
+impl EmbedToken {
+    pub fn builder() -> builder::EmbedToken {
+        Default::default()
+    }
+}
 ///`EmbedTokenRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -1511,6 +1755,11 @@ pub struct EmbedTokenRequest {
     pub player_ref: EmbedTokenRequestPlayerRef,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub scopes: ::std::option::Option<::std::vec::Vec<EmbedTokenRequestScopesItem>>,
+}
+impl EmbedTokenRequest {
+    pub fn builder() -> builder::EmbedTokenRequest {
+        Default::default()
+    }
 }
 ///The embed version your game build runs, as MAJOR.MINOR.PATCH. Send it to be told when an update is available. Only a caller that sends it is warned about, or refused on, a yanked version.
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -1751,6 +2000,11 @@ pub struct Error {
     pub code: ::std::string::String,
     pub error: ::std::string::String,
 }
+impl Error {
+    pub fn builder() -> builder::Error {
+        Default::default()
+    }
+}
 ///`EventEnvelope`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct EventEnvelope {
@@ -1762,12 +2016,22 @@ pub struct EventEnvelope {
     #[serde(rename = "type")]
     pub type_: ::std::string::String,
 }
+impl EventEnvelope {
+    pub fn builder() -> builder::EventEnvelope {
+        Default::default()
+    }
+}
 ///`EventPage`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct EventPage {
     pub has_more: bool,
     pub items: ::std::vec::Vec<EventEnvelope>,
     pub next_cursor: ::std::string::String,
+}
+impl EventPage {
+    pub fn builder() -> builder::EventPage {
+        Default::default()
+    }
 }
 ///`Exit`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -1776,6 +2040,11 @@ pub struct Exit {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub detour: ::std::option::Option<::std::string::String>,
     pub to: ::std::string::String,
+}
+impl Exit {
+    pub fn builder() -> builder::Exit {
+        Default::default()
+    }
 }
 ///`FactValue`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -1911,6 +2180,11 @@ pub struct GraphCheckpoint {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub topics: ::std::vec::Vec<GraphTopic>,
 }
+impl GraphCheckpoint {
+    pub fn builder() -> builder::GraphCheckpoint {
+        Default::default()
+    }
+}
 ///`GraphCheckpointGoal`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
@@ -2032,6 +2306,11 @@ pub struct GraphEdge {
     pub to: ::std::string::String,
     pub when: GraphEdgeWhen,
 }
+impl GraphEdge {
+    pub fn builder() -> builder::GraphEdge {
+        Default::default()
+    }
+}
 ///`GraphEdgeWhen`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
@@ -2094,6 +2373,11 @@ impl<'de> ::serde::Deserialize<'de> for GraphEdgeWhen {
 pub struct GraphTopic {
     pub about: GraphTopicAbout,
     pub id: ::std::string::String,
+}
+impl GraphTopic {
+    pub fn builder() -> builder::GraphTopic {
+        Default::default()
+    }
 }
 ///`GraphTopicAbout`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -2161,6 +2445,11 @@ pub struct InboundEventAccepted {
     pub reaction: ::std::option::Option<ReactionReport>,
     #[serde(rename = "type")]
     pub type_: ::std::string::String,
+}
+impl InboundEventAccepted {
+    pub fn builder() -> builder::InboundEventAccepted {
+        Default::default()
+    }
 }
 ///Why no new plan came back. Keep the frontier you have: `unavailable` means no planner could answer, `timeout` that it took too long, `unparseable` that its answer could not be read, and `rejected` that its plan broke the dialogue's limits.
 #[derive(
@@ -2242,6 +2531,11 @@ pub struct LessonPlan {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub title: ::std::option::Option<::std::string::String>,
 }
+impl LessonPlan {
+    pub fn builder() -> builder::LessonPlan {
+        Default::default()
+    }
+}
 ///`LessonPlanContent`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LessonPlanContent {
@@ -2251,6 +2545,11 @@ pub struct LessonPlanContent {
     pub sets: ::std::vec::Vec<PlanSet>,
     pub vocabulary: ::std::vec::Vec<PlanWord>,
 }
+impl LessonPlanContent {
+    pub fn builder() -> builder::LessonPlanContent {
+        Default::default()
+    }
+}
 ///`LessonPlanCreateRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LessonPlanCreateRequest {
@@ -2259,11 +2558,21 @@ pub struct LessonPlanCreateRequest {
     pub source_lang: ::std::string::String,
     pub target_lang: ::std::string::String,
 }
+impl LessonPlanCreateRequest {
+    pub fn builder() -> builder::LessonPlanCreateRequest {
+        Default::default()
+    }
+}
 ///`LessonPlanFailedData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LessonPlanFailedData {
     pub plan_id: ::std::string::String,
     pub reason: PlanFailReason,
+}
+impl LessonPlanFailedData {
+    pub fn builder() -> builder::LessonPlanFailedData {
+        Default::default()
+    }
 }
 ///`LessonPlanReadyData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -2275,6 +2584,11 @@ pub struct LessonPlanReadyData {
     pub target_lang: ::std::string::String,
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub title: ::std::option::Option<::std::string::String>,
+}
+impl LessonPlanReadyData {
+    pub fn builder() -> builder::LessonPlanReadyData {
+        Default::default()
+    }
 }
 ///`linked`: this call made the link. `existing`: it was already live for this account, and the counts are only what this call moved.
 #[derive(
@@ -2337,12 +2651,22 @@ pub struct Notice {
     pub code: ::std::string::String,
     pub message: ::std::string::String,
 }
+impl Notice {
+    pub fn builder() -> builder::Notice {
+        Default::default()
+    }
+}
 ///`Npc`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Npc {
     pub name: NpcName,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub persona: ::std::option::Option<NpcPersona>,
+}
+impl Npc {
+    pub fn builder() -> builder::Npc {
+        Default::default()
+    }
 }
 ///`NpcDisposition`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -2351,12 +2675,22 @@ pub struct NpcDisposition {
     pub initiative: f64,
     pub suggestibility: f64,
 }
+impl NpcDisposition {
+    pub fn builder() -> builder::NpcDisposition {
+        Default::default()
+    }
+}
 ///`NpcLanguage`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct NpcLanguage {
     pub code: NpcLanguageCode,
     pub comprehension: ::std::num::NonZeroU8,
     pub speaking: ::std::num::NonZeroU8,
+}
+impl NpcLanguage {
+    pub fn builder() -> builder::NpcLanguage {
+        Default::default()
+    }
 }
 ///`NpcLanguageCode`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -2643,17 +2977,32 @@ pub struct PlanFragment {
     pub anchor: ::std::string::String,
     pub beats: ::std::vec::Vec<Beat>,
 }
+impl PlanFragment {
+    pub fn builder() -> builder::PlanFragment {
+        Default::default()
+    }
+}
 ///`PlanPending`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PlanPending {
     pub plan_id: ::std::string::String,
     pub status: PlanStatus,
 }
+impl PlanPending {
+    pub fn builder() -> builder::PlanPending {
+        Default::default()
+    }
+}
 ///`PlanPhase`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PlanPhase {
     pub attempt: u8,
     pub phase: ::std::string::String,
+}
+impl PlanPhase {
+    pub fn builder() -> builder::PlanPhase {
+        Default::default()
+    }
 }
 ///`PlanQuestion`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -2667,6 +3016,11 @@ pub struct PlanQuestion {
     pub prompt: ::std::string::String,
     #[serde(rename = "type")]
     pub type_: ::std::string::String,
+}
+impl PlanQuestion {
+    pub fn builder() -> builder::PlanQuestion {
+        Default::default()
+    }
 }
 ///`PlanReadyStatus`
 #[derive(
@@ -2791,6 +3145,11 @@ impl ::std::convert::TryFrom<::std::string::String> for PlanReason {
 pub struct PlanResult {
     pub plan: LessonPlan,
 }
+impl PlanResult {
+    pub fn builder() -> builder::PlanResult {
+        Default::default()
+    }
+}
 ///`PlanSet`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PlanSet {
@@ -2799,10 +3158,20 @@ pub struct PlanSet {
     pub number: u8,
     pub questions: ::std::vec::Vec<PlanQuestion>,
 }
+impl PlanSet {
+    pub fn builder() -> builder::PlanSet {
+        Default::default()
+    }
+}
 ///`PlanStarted`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PlanStarted {
     pub plan_id: ::std::string::String,
+}
+impl PlanStarted {
+    pub fn builder() -> builder::PlanStarted {
+        Default::default()
+    }
 }
 ///`PlanStatus`
 #[derive(
@@ -2871,6 +3240,11 @@ pub struct PlanWord {
     pub translation: ::std::string::String,
     pub word: ::std::string::String,
 }
+impl PlanWord {
+    pub fn builder() -> builder::PlanWord {
+        Default::default()
+    }
+}
 ///`PracticeCompletedData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PracticeCompletedData {
@@ -2878,12 +3252,22 @@ pub struct PracticeCompletedData {
     pub items: ::std::vec::Vec<PracticeItem>,
     pub plan_id: ::std::string::String,
 }
+impl PracticeCompletedData {
+    pub fn builder() -> builder::PracticeCompletedData {
+        Default::default()
+    }
+}
 ///`PracticeItem`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct PracticeItem {
     pub outcome: PracticeOutcome,
     pub question: u8,
     pub set_number: ::std::num::NonZeroU8,
+}
+impl PracticeItem {
+    pub fn builder() -> builder::PracticeItem {
+        Default::default()
+    }
 }
 ///`PracticeOutcome`
 #[derive(
@@ -2970,6 +3354,11 @@ pub struct ReactionReport {
     pub plan_status: ::std::option::Option<PlanStatus>,
     pub status: ReactionStatus,
 }
+impl ReactionReport {
+    pub fn builder() -> builder::ReactionReport {
+        Default::default()
+    }
+}
 ///`ReactionStatus`
 #[derive(
     ::serde::Deserialize,
@@ -3035,11 +3424,21 @@ impl ::std::convert::TryFrom<::std::string::String> for ReactionStatus {
 pub struct RenameCanvasRequest {
     pub name: ::std::string::String,
 }
+impl RenameCanvasRequest {
+    pub fn builder() -> builder::RenameCanvasRequest {
+        Default::default()
+    }
+}
 ///`RenameDialogueRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct RenameDialogueRequest {
     pub name: ::std::string::String,
+}
+impl RenameDialogueRequest {
+    pub fn builder() -> builder::RenameDialogueRequest {
+        Default::default()
+    }
 }
 ///`SaveCanvasDraftRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3050,6 +3449,11 @@ pub struct SaveCanvasDraftRequest {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
 }
+impl SaveCanvasDraftRequest {
+    pub fn builder() -> builder::SaveCanvasDraftRequest {
+        Default::default()
+    }
+}
 ///`SaveDialogueDraftRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -3058,6 +3462,11 @@ pub struct SaveDialogueDraftRequest {
     pub draft_version: i32,
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
+}
+impl SaveDialogueDraftRequest {
+    pub fn builder() -> builder::SaveDialogueDraftRequest {
+        Default::default()
+    }
 }
 ///`Speaker`
 #[derive(
@@ -3122,6 +3531,11 @@ pub struct StreamError {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub plan_id: ::std::option::Option<::std::string::String>,
 }
+impl StreamError {
+    pub fn builder() -> builder::StreamError {
+        Default::default()
+    }
+}
 ///`ThresholdScope`
 #[derive(
     ::serde::Deserialize,
@@ -3182,11 +3596,21 @@ impl ::std::convert::TryFrom<::std::string::String> for ThresholdScope {
 pub struct TurnDelta {
     pub text: ::std::string::String,
 }
+impl TurnDelta {
+    pub fn builder() -> builder::TurnDelta {
+        Default::default()
+    }
+}
 ///`TurnEntry`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct TurnEntry {
     pub content: ::std::string::String,
     pub role: TurnRole,
+}
+impl TurnEntry {
+    pub fn builder() -> builder::TurnEntry {
+        Default::default()
+    }
 }
 ///`TurnRole`
 #[derive(
@@ -3258,6 +3682,11 @@ pub struct TutorTurnRequest {
     pub source_lang: ::std::string::String,
     pub target_lang: ::std::string::String,
 }
+impl TutorTurnRequest {
+    pub fn builder() -> builder::TutorTurnRequest {
+        Default::default()
+    }
+}
 ///`UpdateAvailable`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -3270,6 +3699,11 @@ pub struct UpdateAvailable {
     ///The developer's deprecation message, verbatim and never translated, or null.
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub message: ::std::option::Option<UpdateAvailableMessage>,
+}
+impl UpdateAvailable {
+    pub fn builder() -> builder::UpdateAvailable {
+        Default::default()
+    }
 }
 ///The developer's deprecation message, verbatim and never translated, or null.
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -3333,12 +3767,22 @@ pub struct Usage {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub ledger: ::std::option::Option<UsageLedger>,
 }
+impl Usage {
+    pub fn builder() -> builder::Usage {
+        Default::default()
+    }
+}
 ///`UsageLedger`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct UsageLedger {
     pub calls: u64,
     pub since: ::std::string::String,
     pub units: u64,
+}
+impl UsageLedger {
+    pub fn builder() -> builder::UsageLedger {
+        Default::default()
+    }
 }
 ///`UsageThresholdReachedData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3348,6 +3792,11 @@ pub struct UsageThresholdReachedData {
     pub month: ::std::string::String,
     pub scope: ThresholdScope,
     pub threshold_pct: UsageThresholdReachedDataThresholdPct,
+}
+impl UsageThresholdReachedData {
+    pub fn builder() -> builder::UsageThresholdReachedData {
+        Default::default()
+    }
 }
 ///`UsageThresholdReachedDataThresholdPct`
 #[derive(::serde::Serialize, Clone, Debug)]
@@ -3400,11 +3849,21 @@ pub struct VersionDetail {
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub sunset_at: ::std::option::Option<::std::string::String>,
 }
+impl VersionDetail {
+    pub fn builder() -> builder::VersionDetail {
+        Default::default()
+    }
+}
 ///`VersionHistoryEntry`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VersionHistoryEntry {
     pub at: ::std::string::String,
     pub state: VersionState,
+}
+impl VersionHistoryEntry {
+    pub fn builder() -> builder::VersionHistoryEntry {
+        Default::default()
+    }
 }
 ///`VersionList`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3415,12 +3874,22 @@ pub struct VersionList {
     pub development: ::std::option::Option<::std::string::String>,
     pub versions: ::std::vec::Vec<VersionSummary>,
 }
+impl VersionList {
+    pub fn builder() -> builder::VersionList {
+        Default::default()
+    }
+}
 ///`VersionSpec`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VersionSpec {
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub sha256: ::std::option::Option<::std::string::String>,
     pub url: ::std::string::String,
+}
+impl VersionSpec {
+    pub fn builder() -> builder::VersionSpec {
+        Default::default()
+    }
 }
 ///`VersionState`
 #[derive(
@@ -3499,6 +3968,11 @@ pub struct VersionSummary {
     #[serde(deserialize_with = "::std::option::Option::deserialize")]
     pub sunset_at: ::std::option::Option<::std::string::String>,
 }
+impl VersionSummary {
+    pub fn builder() -> builder::VersionSummary {
+        Default::default()
+    }
+}
 ///`VisitedBeat`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
@@ -3507,11 +3981,21 @@ pub struct VisitedBeat {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub topic: ::std::option::Option<::std::string::String>,
 }
+impl VisitedBeat {
+    pub fn builder() -> builder::VisitedBeat {
+        Default::default()
+    }
+}
 ///`VocabExample`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VocabExample {
     pub sentence: ::std::string::String,
     pub translation: ::std::string::String,
+}
+impl VocabExample {
+    pub fn builder() -> builder::VocabExample {
+        Default::default()
+    }
 }
 ///`VocabItem`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3527,6 +4011,11 @@ pub struct VocabItem {
     pub translation: ::std::string::String,
     pub word: ::std::string::String,
 }
+impl VocabItem {
+    pub fn builder() -> builder::VocabItem {
+        Default::default()
+    }
+}
 ///`VocabMeta`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VocabMeta {
@@ -3537,6 +4026,11 @@ pub struct VocabMeta {
     pub source_lang: ::std::string::String,
     pub target_lang: ::std::string::String,
 }
+impl VocabMeta {
+    pub fn builder() -> builder::VocabMeta {
+        Default::default()
+    }
+}
 ///`VocabRequest`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VocabRequest {
@@ -3546,10 +4040,20 @@ pub struct VocabRequest {
     pub source_lang: ::std::string::String,
     pub target_lang: ::std::string::String,
 }
+impl VocabRequest {
+    pub fn builder() -> builder::VocabRequest {
+        Default::default()
+    }
+}
 ///`VocabStarted`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct VocabStarted {
     pub meta: VocabMeta,
+}
+impl VocabStarted {
+    pub fn builder() -> builder::VocabStarted {
+        Default::default()
+    }
 }
 ///`WebhookTestData`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3590,6 +4094,11 @@ pub struct WorldContextChanged {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub tags: ::std::vec::Vec<WorldContextChangedTagsItem>,
     pub target_lang: ::std::string::String,
+}
+impl WorldContextChanged {
+    pub fn builder() -> builder::WorldContextChanged {
+        Default::default()
+    }
 }
 ///`WorldContextChangedScene`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -3713,6 +4222,11 @@ pub struct WorldPracticeCompleted {
     pub items: ::std::vec::Vec<PracticeItem>,
     pub plan_id: ::std::string::String,
 }
+impl WorldPracticeCompleted {
+    pub fn builder() -> builder::WorldPracticeCompleted {
+        Default::default()
+    }
+}
 ///`WorldPracticeRequested`
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct WorldPracticeRequested {
@@ -3724,6 +4238,11 @@ pub struct WorldPracticeRequested {
     pub tags: ::std::vec::Vec<WorldPracticeRequestedTagsItem>,
     pub target_lang: ::std::string::String,
     pub topic: WorldPracticeRequestedTopic,
+}
+impl WorldPracticeRequested {
+    pub fn builder() -> builder::WorldPracticeRequested {
+        Default::default()
+    }
 }
 ///`WorldPracticeRequestedTagsItem`
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -3837,6 +4356,8224 @@ impl<'de> ::serde::Deserialize<'de> for WorldPracticeRequestedTopic {
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
+    }
+}
+/// Types for composing complex structures.
+pub mod builder {
+    #[derive(Clone, Debug)]
+    pub struct ActivateCanvasRequest {
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+        objects: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, super::CanvasObjectRef>,
+            ::std::string::String,
+        >,
+        outcome: ::std::result::Result<
+            super::CanvasActivationOutcome,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for ActivateCanvasRequest {
+        fn default() -> Self {
+            Self {
+                draft_version: Err("no value supplied for draft_version".to_string()),
+                objects: Err("no value supplied for objects".to_string()),
+                outcome: Err("no value supplied for outcome".to_string()),
+            }
+        }
+    }
+    impl ActivateCanvasRequest {
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+        pub fn objects<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<
+                    ::std::string::String,
+                    super::CanvasObjectRef,
+                >,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.objects = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for objects: {e}")
+                });
+            self
+        }
+        pub fn outcome<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasActivationOutcome>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.outcome = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for outcome: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<ActivateCanvasRequest>
+    for super::ActivateCanvasRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: ActivateCanvasRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                draft_version: value.draft_version?,
+                objects: value.objects?,
+                outcome: value.outcome?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::ActivateCanvasRequest> for ActivateCanvasRequest {
+        fn from(value: super::ActivateCanvasRequest) -> Self {
+            Self {
+                draft_version: Ok(value.draft_version),
+                objects: Ok(value.objects),
+                outcome: Ok(value.outcome),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct ActivateDialogueRequest {
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+    }
+    impl ::std::default::Default for ActivateDialogueRequest {
+        fn default() -> Self {
+            Self {
+                draft_version: Err("no value supplied for draft_version".to_string()),
+            }
+        }
+    }
+    impl ActivateDialogueRequest {
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<ActivateDialogueRequest>
+    for super::ActivateDialogueRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: ActivateDialogueRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                draft_version: value.draft_version?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::ActivateDialogueRequest>
+    for ActivateDialogueRequest {
+        fn from(value: super::ActivateDialogueRequest) -> Self {
+            Self {
+                draft_version: Ok(value.draft_version),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct AllowanceRow {
+        feature: ::std::result::Result<::std::string::String, ::std::string::String>,
+        limit: ::std::result::Result<u32, ::std::string::String>,
+        remaining: ::std::result::Result<u32, ::std::string::String>,
+        reset_at: ::std::result::Result<
+            ::std::option::Option<i64>,
+            ::std::string::String,
+        >,
+        used: ::std::result::Result<u32, ::std::string::String>,
+        window: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for AllowanceRow {
+        fn default() -> Self {
+            Self {
+                feature: Err("no value supplied for feature".to_string()),
+                limit: Err("no value supplied for limit".to_string()),
+                remaining: Err("no value supplied for remaining".to_string()),
+                reset_at: Ok(Default::default()),
+                used: Err("no value supplied for used".to_string()),
+                window: Err("no value supplied for window".to_string()),
+            }
+        }
+    }
+    impl AllowanceRow {
+        pub fn feature<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.feature = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for feature: {e}")
+                });
+            self
+        }
+        pub fn limit<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.limit = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for limit: {e}"));
+            self
+        }
+        pub fn remaining<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.remaining = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for remaining: {e}")
+                });
+            self
+        }
+        pub fn reset_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<i64>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.reset_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for reset_at: {e}")
+                });
+            self
+        }
+        pub fn used<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.used = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for used: {e}"));
+            self
+        }
+        pub fn window<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.window = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for window: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<AllowanceRow> for super::AllowanceRow {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: AllowanceRow,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                feature: value.feature?,
+                limit: value.limit?,
+                remaining: value.remaining?,
+                reset_at: value.reset_at?,
+                used: value.used?,
+                window: value.window?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::AllowanceRow> for AllowanceRow {
+        fn from(value: super::AllowanceRow) -> Self {
+            Self {
+                feature: Ok(value.feature),
+                limit: Ok(value.limit),
+                remaining: Ok(value.remaining),
+                reset_at: Ok(value.reset_at),
+                used: Ok(value.used),
+                window: Ok(value.window),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct AppDisabledData {
+        client_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        install_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for AppDisabledData {
+        fn default() -> Self {
+            Self {
+                client_id: Err("no value supplied for client_id".to_string()),
+                install_id: Err("no value supplied for install_id".to_string()),
+            }
+        }
+    }
+    impl AppDisabledData {
+        pub fn client_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.client_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for client_id: {e}")
+                });
+            self
+        }
+        pub fn install_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.install_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for install_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<AppDisabledData> for super::AppDisabledData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: AppDisabledData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                client_id: value.client_id?,
+                install_id: value.install_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::AppDisabledData> for AppDisabledData {
+        fn from(value: super::AppDisabledData) -> Self {
+            Self {
+                client_id: Ok(value.client_id),
+                install_id: Ok(value.install_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct AppEnabledData {
+        client_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        install_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for AppEnabledData {
+        fn default() -> Self {
+            Self {
+                client_id: Err("no value supplied for client_id".to_string()),
+                install_id: Err("no value supplied for install_id".to_string()),
+            }
+        }
+    }
+    impl AppEnabledData {
+        pub fn client_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.client_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for client_id: {e}")
+                });
+            self
+        }
+        pub fn install_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.install_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for install_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<AppEnabledData> for super::AppEnabledData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: AppEnabledData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                client_id: value.client_id?,
+                install_id: value.install_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::AppEnabledData> for AppEnabledData {
+        fn from(value: super::AppEnabledData) -> Self {
+            Self {
+                client_id: Ok(value.client_id),
+                install_id: Ok(value.install_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct AppInstalledData {
+        client_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        context: ::std::result::Result<
+            ::std::vec::Vec<super::AppContextSlice>,
+            ::std::string::String,
+        >,
+        install_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        tutor_note: ::std::result::Result<bool, ::std::string::String>,
+    }
+    impl ::std::default::Default for AppInstalledData {
+        fn default() -> Self {
+            Self {
+                client_id: Err("no value supplied for client_id".to_string()),
+                context: Err("no value supplied for context".to_string()),
+                install_id: Err("no value supplied for install_id".to_string()),
+                tutor_note: Err("no value supplied for tutor_note".to_string()),
+            }
+        }
+    }
+    impl AppInstalledData {
+        pub fn client_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.client_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for client_id: {e}")
+                });
+            self
+        }
+        pub fn context<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::AppContextSlice>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.context = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for context: {e}")
+                });
+            self
+        }
+        pub fn install_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.install_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for install_id: {e}")
+                });
+            self
+        }
+        pub fn tutor_note<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.tutor_note = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for tutor_note: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<AppInstalledData> for super::AppInstalledData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: AppInstalledData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                client_id: value.client_id?,
+                context: value.context?,
+                install_id: value.install_id?,
+                tutor_note: value.tutor_note?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::AppInstalledData> for AppInstalledData {
+        fn from(value: super::AppInstalledData) -> Self {
+            Self {
+                client_id: Ok(value.client_id),
+                context: Ok(value.context),
+                install_id: Ok(value.install_id),
+                tutor_note: Ok(value.tutor_note),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct AppUninstalledData {
+        client_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        install_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for AppUninstalledData {
+        fn default() -> Self {
+            Self {
+                client_id: Err("no value supplied for client_id".to_string()),
+                install_id: Err("no value supplied for install_id".to_string()),
+            }
+        }
+    }
+    impl AppUninstalledData {
+        pub fn client_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.client_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for client_id: {e}")
+                });
+            self
+        }
+        pub fn install_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.install_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for install_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<AppUninstalledData> for super::AppUninstalledData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: AppUninstalledData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                client_id: value.client_id?,
+                install_id: value.install_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::AppUninstalledData> for AppUninstalledData {
+        fn from(value: super::AppUninstalledData) -> Self {
+            Self {
+                client_id: Ok(value.client_id),
+                install_id: Ok(value.install_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Beat {
+        angle: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        atom: ::std::result::Result<super::AtomKind, ::std::string::String>,
+        depth: ::std::result::Result<u8, ::std::string::String>,
+        ending: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        exits: ::std::result::Result<
+            ::std::vec::Vec<super::Exit>,
+            ::std::string::String,
+        >,
+        goal: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        sketch: ::std::result::Result<
+            ::std::option::Option<bool>,
+            ::std::string::String,
+        >,
+        topic: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for Beat {
+        fn default() -> Self {
+            Self {
+                angle: Ok(Default::default()),
+                atom: Err("no value supplied for atom".to_string()),
+                depth: Err("no value supplied for depth".to_string()),
+                ending: Ok(Default::default()),
+                exits: Ok(Default::default()),
+                goal: Ok(Default::default()),
+                id: Err("no value supplied for id".to_string()),
+                sketch: Ok(Default::default()),
+                topic: Ok(Default::default()),
+            }
+        }
+    }
+    impl Beat {
+        pub fn angle<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.angle = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for angle: {e}"));
+            self
+        }
+        pub fn atom<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::AtomKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.atom = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for atom: {e}"));
+            self
+        }
+        pub fn depth<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.depth = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for depth: {e}"));
+            self
+        }
+        pub fn ending<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ending = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for ending: {e}"));
+            self
+        }
+        pub fn exits<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::Exit>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.exits = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for exits: {e}"));
+            self
+        }
+        pub fn goal<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.goal = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for goal: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn sketch<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<bool>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sketch = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for sketch: {e}"));
+            self
+        }
+        pub fn topic<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.topic = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for topic: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Beat> for super::Beat {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Beat,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                angle: value.angle?,
+                atom: value.atom?,
+                depth: value.depth?,
+                ending: value.ending?,
+                exits: value.exits?,
+                goal: value.goal?,
+                id: value.id?,
+                sketch: value.sketch?,
+                topic: value.topic?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Beat> for Beat {
+        fn from(value: super::Beat) -> Self {
+            Self {
+                angle: Ok(value.angle),
+                atom: Ok(value.atom),
+                depth: Ok(value.depth),
+                ending: Ok(value.ending),
+                exits: Ok(value.exits),
+                goal: Ok(value.goal),
+                id: Ok(value.id),
+                sketch: Ok(value.sketch),
+                topic: Ok(value.topic),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Canvas {
+        active: ::std::result::Result<
+            ::std::option::Option<super::CanvasActive>,
+            ::std::string::String,
+        >,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        draft: ::std::result::Result<
+            ::std::option::Option<super::CanvasDraft>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        updated_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for Canvas {
+        fn default() -> Self {
+            Self {
+                active: Err("no value supplied for active".to_string()),
+                created_at: Err("no value supplied for created_at".to_string()),
+                draft: Err("no value supplied for draft".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                name: Err("no value supplied for name".to_string()),
+                updated_at: Err("no value supplied for updated_at".to_string()),
+            }
+        }
+    }
+    impl Canvas {
+        pub fn active<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::CanvasActive>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.active = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for active: {e}"));
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn draft<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::CanvasDraft>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for draft: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn updated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.updated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for updated_at: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Canvas> for super::Canvas {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Canvas,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                active: value.active?,
+                created_at: value.created_at?,
+                draft: value.draft?,
+                id: value.id?,
+                name: value.name?,
+                updated_at: value.updated_at?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Canvas> for Canvas {
+        fn from(value: super::Canvas) -> Self {
+            Self {
+                active: Ok(value.active),
+                created_at: Ok(value.created_at),
+                draft: Ok(value.draft),
+                id: Ok(value.id),
+                name: Ok(value.name),
+                updated_at: Ok(value.updated_at),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasActive {
+        activated_at: ::std::result::Result<
+            ::std::string::String,
+            ::std::string::String,
+        >,
+        definition: ::std::result::Result<
+            super::CanvasDefinition,
+            ::std::string::String,
+        >,
+        objects: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, super::CanvasObjectRef>,
+            ::std::string::String,
+        >,
+        revision: ::std::result::Result<i32, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasActive {
+        fn default() -> Self {
+            Self {
+                activated_at: Err("no value supplied for activated_at".to_string()),
+                definition: Err("no value supplied for definition".to_string()),
+                objects: Err("no value supplied for objects".to_string()),
+                revision: Err("no value supplied for revision".to_string()),
+            }
+        }
+    }
+    impl CanvasActive {
+        pub fn activated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.activated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for activated_at: {e}")
+                });
+            self
+        }
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn objects<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<
+                    ::std::string::String,
+                    super::CanvasObjectRef,
+                >,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.objects = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for objects: {e}")
+                });
+            self
+        }
+        pub fn revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for revision: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasActive> for super::CanvasActive {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasActive,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                activated_at: value.activated_at?,
+                definition: value.definition?,
+                objects: value.objects?,
+                revision: value.revision?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasActive> for CanvasActive {
+        fn from(value: super::CanvasActive) -> Self {
+            Self {
+                activated_at: Ok(value.activated_at),
+                definition: Ok(value.definition),
+                objects: Ok(value.objects),
+                revision: Ok(value.revision),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasDefinition {
+        edges: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasEdge>,
+            ::std::string::String,
+        >,
+        nodes: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasNode>,
+            ::std::string::String,
+        >,
+        schema: ::std::result::Result<::std::num::NonZeroU16, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasDefinition {
+        fn default() -> Self {
+            Self {
+                edges: Ok(Default::default()),
+                nodes: Err("no value supplied for nodes".to_string()),
+                schema: Err("no value supplied for schema".to_string()),
+            }
+        }
+    }
+    impl CanvasDefinition {
+        pub fn edges<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasEdge>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.edges = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for edges: {e}"));
+            self
+        }
+        pub fn nodes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasNode>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.nodes = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for nodes: {e}"));
+            self
+        }
+        pub fn schema<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU16>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.schema = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for schema: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasDefinition> for super::CanvasDefinition {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasDefinition,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                edges: value.edges?,
+                nodes: value.nodes?,
+                schema: value.schema?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasDefinition> for CanvasDefinition {
+        fn from(value: super::CanvasDefinition) -> Self {
+            Self {
+                edges: Ok(value.edges),
+                nodes: Ok(value.nodes),
+                schema: Ok(value.schema),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasDraft {
+        definition: ::std::result::Result<
+            super::CanvasDefinition,
+            ::std::string::String,
+        >,
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+        objects: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, super::CanvasObjectRef>,
+            ::std::string::String,
+        >,
+        revision: ::std::result::Result<i32, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasDraft {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                draft_version: Err("no value supplied for draft_version".to_string()),
+                objects: Err("no value supplied for objects".to_string()),
+                revision: Err("no value supplied for revision".to_string()),
+            }
+        }
+    }
+    impl CanvasDraft {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+        pub fn objects<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<
+                    ::std::string::String,
+                    super::CanvasObjectRef,
+                >,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.objects = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for objects: {e}")
+                });
+            self
+        }
+        pub fn revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for revision: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasDraft> for super::CanvasDraft {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasDraft,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                draft_version: value.draft_version?,
+                objects: value.objects?,
+                revision: value.revision?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasDraft> for CanvasDraft {
+        fn from(value: super::CanvasDraft) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                draft_version: Ok(value.draft_version),
+                objects: Ok(value.objects),
+                revision: Ok(value.revision),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasDryRun {
+        ok: ::std::result::Result<bool, ::std::string::String>,
+        verdicts: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasVerdict>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for CanvasDryRun {
+        fn default() -> Self {
+            Self {
+                ok: Err("no value supplied for ok".to_string()),
+                verdicts: Err("no value supplied for verdicts".to_string()),
+            }
+        }
+    }
+    impl CanvasDryRun {
+        pub fn ok<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ok = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for ok: {e}"));
+            self
+        }
+        pub fn verdicts<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasVerdict>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.verdicts = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for verdicts: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasDryRun> for super::CanvasDryRun {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasDryRun,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                ok: value.ok?,
+                verdicts: value.verdicts?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasDryRun> for CanvasDryRun {
+        fn from(value: super::CanvasDryRun) -> Self {
+            Self {
+                ok: Ok(value.ok),
+                verdicts: Ok(value.verdicts),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasEdge {
+        from: ::std::result::Result<::std::string::String, ::std::string::String>,
+        to: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasEdge {
+        fn default() -> Self {
+            Self {
+                from: Err("no value supplied for from".to_string()),
+                to: Err("no value supplied for to".to_string()),
+            }
+        }
+    }
+    impl CanvasEdge {
+        pub fn from<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.from = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for from: {e}"));
+            self
+        }
+        pub fn to<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.to = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for to: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasEdge> for super::CanvasEdge {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasEdge,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                from: value.from?,
+                to: value.to?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasEdge> for CanvasEdge {
+        fn from(value: super::CanvasEdge) -> Self {
+            Self {
+                from: Ok(value.from),
+                to: Ok(value.to),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasMadeObject {
+        handle: ::std::result::Result<::std::string::String, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        kind: ::std::result::Result<super::CanvasNodeKind, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasMadeObject {
+        fn default() -> Self {
+            Self {
+                handle: Err("no value supplied for handle".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                kind: Err("no value supplied for kind".to_string()),
+            }
+        }
+    }
+    impl CanvasMadeObject {
+        pub fn handle<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.handle = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for handle: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn kind<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasNodeKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.kind = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for kind: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasMadeObject> for super::CanvasMadeObject {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasMadeObject,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                handle: value.handle?,
+                id: value.id?,
+                kind: value.kind?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasMadeObject> for CanvasMadeObject {
+        fn from(value: super::CanvasMadeObject) -> Self {
+            Self {
+                handle: Ok(value.handle),
+                id: Ok(value.id),
+                kind: Ok(value.kind),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasNode {
+        custom: ::std::result::Result<
+            ::std::option::Option<bool>,
+            ::std::string::String,
+        >,
+        fields: ::std::result::Result<
+            ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        kind: ::std::result::Result<super::CanvasNodeKind, ::std::string::String>,
+        params: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, super::CanvasParam>,
+            ::std::string::String,
+        >,
+        position: ::std::result::Result<[f64; 2usize], ::std::string::String>,
+        script: ::std::result::Result<
+            ::std::option::Option<super::CanvasNodeScript>,
+            ::std::string::String,
+        >,
+        script_name: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for CanvasNode {
+        fn default() -> Self {
+            Self {
+                custom: Ok(Default::default()),
+                fields: Ok(Default::default()),
+                id: Err("no value supplied for id".to_string()),
+                kind: Err("no value supplied for kind".to_string()),
+                params: Ok(Default::default()),
+                position: Err("no value supplied for position".to_string()),
+                script: Ok(Default::default()),
+                script_name: Ok(Default::default()),
+            }
+        }
+    }
+    impl CanvasNode {
+        pub fn custom<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<bool>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.custom = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for custom: {e}"));
+            self
+        }
+        pub fn fields<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.fields = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for fields: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn kind<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasNodeKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.kind = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for kind: {e}"));
+            self
+        }
+        pub fn params<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<::std::string::String, super::CanvasParam>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.params = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for params: {e}"));
+            self
+        }
+        pub fn position<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<[f64; 2usize]>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.position = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for position: {e}")
+                });
+            self
+        }
+        pub fn script<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::CanvasNodeScript>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.script = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for script: {e}"));
+            self
+        }
+        pub fn script_name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.script_name = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for script_name: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasNode> for super::CanvasNode {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasNode,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                custom: value.custom?,
+                fields: value.fields?,
+                id: value.id?,
+                kind: value.kind?,
+                params: value.params?,
+                position: value.position?,
+                script: value.script?,
+                script_name: value.script_name?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasNode> for CanvasNode {
+        fn from(value: super::CanvasNode) -> Self {
+            Self {
+                custom: Ok(value.custom),
+                fields: Ok(value.fields),
+                id: Ok(value.id),
+                kind: Ok(value.kind),
+                params: Ok(value.params),
+                position: Ok(value.position),
+                script: Ok(value.script),
+                script_name: Ok(value.script_name),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasObjectRef {
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasObjectRef {
+        fn default() -> Self {
+            Self {
+                id: Err("no value supplied for id".to_string()),
+            }
+        }
+    }
+    impl CanvasObjectRef {
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasObjectRef> for super::CanvasObjectRef {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasObjectRef,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { id: value.id? })
+        }
+    }
+    impl ::std::convert::From<super::CanvasObjectRef> for CanvasObjectRef {
+        fn from(value: super::CanvasObjectRef) -> Self {
+            Self { id: Ok(value.id) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasPage {
+        has_more: ::std::result::Result<bool, ::std::string::String>,
+        items: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasSummary>,
+            ::std::string::String,
+        >,
+        next_cursor: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        total: ::std::result::Result<::std::option::Option<i64>, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasPage {
+        fn default() -> Self {
+            Self {
+                has_more: Err("no value supplied for has_more".to_string()),
+                items: Err("no value supplied for items".to_string()),
+                next_cursor: Err("no value supplied for next_cursor".to_string()),
+                total: Err("no value supplied for total".to_string()),
+            }
+        }
+    }
+    impl CanvasPage {
+        pub fn has_more<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.has_more = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for has_more: {e}")
+                });
+            self
+        }
+        pub fn items<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasSummary>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.items = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for items: {e}"));
+            self
+        }
+        pub fn next_cursor<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.next_cursor = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for next_cursor: {e}")
+                });
+            self
+        }
+        pub fn total<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<i64>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.total = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for total: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasPage> for super::CanvasPage {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasPage,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                has_more: value.has_more?,
+                items: value.items?,
+                next_cursor: value.next_cursor?,
+                total: value.total?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasPage> for CanvasPage {
+        fn from(value: super::CanvasPage) -> Self {
+            Self {
+                has_more: Ok(value.has_more),
+                items: Ok(value.items),
+                next_cursor: Ok(value.next_cursor),
+                total: Ok(value.total),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasPlan {
+        ops: ::std::result::Result<
+            ::std::vec::Vec<
+                ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+            >,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for CanvasPlan {
+        fn default() -> Self {
+            Self {
+                ops: Err("no value supplied for ops".to_string()),
+            }
+        }
+    }
+    impl CanvasPlan {
+        pub fn ops<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::vec::Vec<
+                    ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+                >,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ops = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for ops: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasPlan> for super::CanvasPlan {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasPlan,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { ops: value.ops? })
+        }
+    }
+    impl ::std::convert::From<super::CanvasPlan> for CanvasPlan {
+        fn from(value: super::CanvasPlan) -> Self {
+            Self { ops: Ok(value.ops) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasSummary {
+        active_revision: ::std::result::Result<
+            ::std::option::Option<i32>,
+            ::std::string::String,
+        >,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        has_draft: ::std::result::Result<bool, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        node_count: ::std::result::Result<i32, ::std::string::String>,
+        node_kinds: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasNodeKind>,
+            ::std::string::String,
+        >,
+        objects: ::std::result::Result<
+            ::std::vec::Vec<super::CanvasMadeObject>,
+            ::std::string::String,
+        >,
+        recipe: ::std::result::Result<super::CanvasRecipe, ::std::string::String>,
+        scopes: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        updated_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasSummary {
+        fn default() -> Self {
+            Self {
+                active_revision: Err(
+                    "no value supplied for active_revision".to_string(),
+                ),
+                created_at: Err("no value supplied for created_at".to_string()),
+                has_draft: Err("no value supplied for has_draft".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                name: Err("no value supplied for name".to_string()),
+                node_count: Err("no value supplied for node_count".to_string()),
+                node_kinds: Err("no value supplied for node_kinds".to_string()),
+                objects: Err("no value supplied for objects".to_string()),
+                recipe: Err("no value supplied for recipe".to_string()),
+                scopes: Err("no value supplied for scopes".to_string()),
+                updated_at: Err("no value supplied for updated_at".to_string()),
+            }
+        }
+    }
+    impl CanvasSummary {
+        pub fn active_revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<i32>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.active_revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for active_revision: {e}")
+                });
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn has_draft<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.has_draft = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for has_draft: {e}")
+                });
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn node_count<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.node_count = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for node_count: {e}")
+                });
+            self
+        }
+        pub fn node_kinds<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasNodeKind>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.node_kinds = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for node_kinds: {e}")
+                });
+            self
+        }
+        pub fn objects<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::CanvasMadeObject>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.objects = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for objects: {e}")
+                });
+            self
+        }
+        pub fn recipe<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasRecipe>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.recipe = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for recipe: {e}"));
+            self
+        }
+        pub fn scopes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scopes = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scopes: {e}"));
+            self
+        }
+        pub fn updated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.updated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for updated_at: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasSummary> for super::CanvasSummary {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasSummary,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                active_revision: value.active_revision?,
+                created_at: value.created_at?,
+                has_draft: value.has_draft?,
+                id: value.id?,
+                name: value.name?,
+                node_count: value.node_count?,
+                node_kinds: value.node_kinds?,
+                objects: value.objects?,
+                recipe: value.recipe?,
+                scopes: value.scopes?,
+                updated_at: value.updated_at?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasSummary> for CanvasSummary {
+        fn from(value: super::CanvasSummary) -> Self {
+            Self {
+                active_revision: Ok(value.active_revision),
+                created_at: Ok(value.created_at),
+                has_draft: Ok(value.has_draft),
+                id: Ok(value.id),
+                name: Ok(value.name),
+                node_count: Ok(value.node_count),
+                node_kinds: Ok(value.node_kinds),
+                objects: Ok(value.objects),
+                recipe: Ok(value.recipe),
+                scopes: Ok(value.scopes),
+                updated_at: Ok(value.updated_at),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CanvasVerdict {
+        changes: ::std::result::Result<
+            ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            ::std::string::String,
+        >,
+        code: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        depends_on: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        error: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        handle: ::std::result::Result<::std::string::String, ::std::string::String>,
+        kind: ::std::result::Result<super::CanvasNodeKind, ::std::string::String>,
+        note: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        op: ::std::result::Result<::std::string::String, ::std::string::String>,
+        verdict: ::std::result::Result<super::CanvasVerdictKind, ::std::string::String>,
+    }
+    impl ::std::default::Default for CanvasVerdict {
+        fn default() -> Self {
+            Self {
+                changes: Ok(Default::default()),
+                code: Ok(Default::default()),
+                depends_on: Ok(Default::default()),
+                error: Ok(Default::default()),
+                handle: Err("no value supplied for handle".to_string()),
+                kind: Err("no value supplied for kind".to_string()),
+                note: Ok(Default::default()),
+                op: Err("no value supplied for op".to_string()),
+                verdict: Err("no value supplied for verdict".to_string()),
+            }
+        }
+    }
+    impl CanvasVerdict {
+        pub fn changes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.changes = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for changes: {e}")
+                });
+            self
+        }
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn depends_on<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.depends_on = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for depends_on: {e}")
+                });
+            self
+        }
+        pub fn error<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.error = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for error: {e}"));
+            self
+        }
+        pub fn handle<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.handle = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for handle: {e}"));
+            self
+        }
+        pub fn kind<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasNodeKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.kind = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for kind: {e}"));
+            self
+        }
+        pub fn note<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.note = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for note: {e}"));
+            self
+        }
+        pub fn op<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.op = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for op: {e}"));
+            self
+        }
+        pub fn verdict<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasVerdictKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.verdict = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for verdict: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CanvasVerdict> for super::CanvasVerdict {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CanvasVerdict,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                changes: value.changes?,
+                code: value.code?,
+                depends_on: value.depends_on?,
+                error: value.error?,
+                handle: value.handle?,
+                kind: value.kind?,
+                note: value.note?,
+                op: value.op?,
+                verdict: value.verdict?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CanvasVerdict> for CanvasVerdict {
+        fn from(value: super::CanvasVerdict) -> Self {
+            Self {
+                changes: Ok(value.changes),
+                code: Ok(value.code),
+                depends_on: Ok(value.depends_on),
+                error: Ok(value.error),
+                handle: Ok(value.handle),
+                kind: Ok(value.kind),
+                note: Ok(value.note),
+                op: Ok(value.op),
+                verdict: Ok(value.verdict),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CreateCanvasRequest {
+        definition: ::std::result::Result<
+            super::CanvasDefinition,
+            ::std::string::String,
+        >,
+        name: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        recipe: ::std::result::Result<
+            ::std::option::Option<super::CanvasRecipe>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for CreateCanvasRequest {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                name: Ok(Default::default()),
+                recipe: Ok(Default::default()),
+            }
+        }
+    }
+    impl CreateCanvasRequest {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn recipe<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::CanvasRecipe>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.recipe = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for recipe: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CreateCanvasRequest> for super::CreateCanvasRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CreateCanvasRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                name: value.name?,
+                recipe: value.recipe?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CreateCanvasRequest> for CreateCanvasRequest {
+        fn from(value: super::CreateCanvasRequest) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                name: Ok(value.name),
+                recipe: Ok(value.recipe),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct CreateDialogueRequest {
+        definition: ::std::result::Result<
+            super::DialogueDefinition,
+            ::std::string::String,
+        >,
+        name: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for CreateDialogueRequest {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                name: Ok(Default::default()),
+            }
+        }
+    }
+    impl CreateDialogueRequest {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<CreateDialogueRequest>
+    for super::CreateDialogueRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: CreateDialogueRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                name: value.name?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::CreateDialogueRequest> for CreateDialogueRequest {
+        fn from(value: super::CreateDialogueRequest) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                name: Ok(value.name),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Dialogue {
+        active: ::std::result::Result<
+            ::std::option::Option<super::DialogueActive>,
+            ::std::string::String,
+        >,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        draft: ::std::result::Result<
+            ::std::option::Option<super::DialogueDraft>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        updated_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        warnings: ::std::result::Result<
+            ::std::vec::Vec<super::DialogueWarning>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for Dialogue {
+        fn default() -> Self {
+            Self {
+                active: Err("no value supplied for active".to_string()),
+                created_at: Err("no value supplied for created_at".to_string()),
+                draft: Err("no value supplied for draft".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                name: Err("no value supplied for name".to_string()),
+                updated_at: Err("no value supplied for updated_at".to_string()),
+                warnings: Err("no value supplied for warnings".to_string()),
+            }
+        }
+    }
+    impl Dialogue {
+        pub fn active<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::DialogueActive>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.active = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for active: {e}"));
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn draft<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::DialogueDraft>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for draft: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn updated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.updated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for updated_at: {e}")
+                });
+            self
+        }
+        pub fn warnings<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::DialogueWarning>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.warnings = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for warnings: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Dialogue> for super::Dialogue {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Dialogue,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                active: value.active?,
+                created_at: value.created_at?,
+                draft: value.draft?,
+                id: value.id?,
+                name: value.name?,
+                updated_at: value.updated_at?,
+                warnings: value.warnings?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Dialogue> for Dialogue {
+        fn from(value: super::Dialogue) -> Self {
+            Self {
+                active: Ok(value.active),
+                created_at: Ok(value.created_at),
+                draft: Ok(value.draft),
+                id: Ok(value.id),
+                name: Ok(value.name),
+                updated_at: Ok(value.updated_at),
+                warnings: Ok(value.warnings),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueActive {
+        activated_at: ::std::result::Result<
+            ::std::string::String,
+            ::std::string::String,
+        >,
+        definition: ::std::result::Result<
+            super::DialogueDefinition,
+            ::std::string::String,
+        >,
+        revision: ::std::result::Result<i32, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueActive {
+        fn default() -> Self {
+            Self {
+                activated_at: Err("no value supplied for activated_at".to_string()),
+                definition: Err("no value supplied for definition".to_string()),
+                revision: Err("no value supplied for revision".to_string()),
+            }
+        }
+    }
+    impl DialogueActive {
+        pub fn activated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.activated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for activated_at: {e}")
+                });
+            self
+        }
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for revision: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueActive> for super::DialogueActive {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueActive,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                activated_at: value.activated_at?,
+                definition: value.definition?,
+                revision: value.revision?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueActive> for DialogueActive {
+        fn from(value: super::DialogueActive) -> Self {
+            Self {
+                activated_at: Ok(value.activated_at),
+                definition: Ok(value.definition),
+                revision: Ok(value.revision),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueDraft {
+        definition: ::std::result::Result<
+            super::DialogueDefinition,
+            ::std::string::String,
+        >,
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+        revision: ::std::result::Result<i32, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueDraft {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                draft_version: Err("no value supplied for draft_version".to_string()),
+                revision: Err("no value supplied for revision".to_string()),
+            }
+        }
+    }
+    impl DialogueDraft {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+        pub fn revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for revision: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueDraft> for super::DialogueDraft {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueDraft,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                draft_version: value.draft_version?,
+                revision: value.revision?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueDraft> for DialogueDraft {
+        fn from(value: super::DialogueDraft) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                draft_version: Ok(value.draft_version),
+                revision: Ok(value.revision),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueEntry {
+        speaker: ::std::result::Result<super::Speaker, ::std::string::String>,
+        text: ::std::result::Result<super::DialogueEntryText, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueEntry {
+        fn default() -> Self {
+            Self {
+                speaker: Err("no value supplied for speaker".to_string()),
+                text: Err("no value supplied for text".to_string()),
+            }
+        }
+    }
+    impl DialogueEntry {
+        pub fn speaker<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::Speaker>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.speaker = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for speaker: {e}")
+                });
+            self
+        }
+        pub fn text<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueEntryText>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.text = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for text: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueEntry> for super::DialogueEntry {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueEntry,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                speaker: value.speaker?,
+                text: value.text?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueEntry> for DialogueEntry {
+        fn from(value: super::DialogueEntry) -> Self {
+            Self {
+                speaker: Ok(value.speaker),
+                text: Ok(value.text),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueNpc {
+        disposition: ::std::result::Result<
+            ::std::option::Option<super::NpcDisposition>,
+            ::std::string::String,
+        >,
+        languages: ::std::result::Result<
+            ::std::option::Option<::std::vec::Vec<super::NpcLanguage>>,
+            ::std::string::String,
+        >,
+        name: ::std::result::Result<super::DialogueNpcName, ::std::string::String>,
+        persona: ::std::result::Result<
+            ::std::option::Option<super::DialogueNpcPersona>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for DialogueNpc {
+        fn default() -> Self {
+            Self {
+                disposition: Ok(Default::default()),
+                languages: Ok(Default::default()),
+                name: Err("no value supplied for name".to_string()),
+                persona: Ok(Default::default()),
+            }
+        }
+    }
+    impl DialogueNpc {
+        pub fn disposition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::NpcDisposition>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.disposition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for disposition: {e}")
+                });
+            self
+        }
+        pub fn languages<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<::std::vec::Vec<super::NpcLanguage>>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.languages = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for languages: {e}")
+                });
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueNpcName>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn persona<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::DialogueNpcPersona>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.persona = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for persona: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueNpc> for super::DialogueNpc {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueNpc,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                disposition: value.disposition?,
+                languages: value.languages?,
+                name: value.name?,
+                persona: value.persona?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueNpc> for DialogueNpc {
+        fn from(value: super::DialogueNpc) -> Self {
+            Self {
+                disposition: Ok(value.disposition),
+                languages: Ok(value.languages),
+                name: Ok(value.name),
+                persona: Ok(value.persona),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialoguePage {
+        has_more: ::std::result::Result<bool, ::std::string::String>,
+        items: ::std::result::Result<
+            ::std::vec::Vec<super::DialogueSummary>,
+            ::std::string::String,
+        >,
+        next_cursor: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for DialoguePage {
+        fn default() -> Self {
+            Self {
+                has_more: Err("no value supplied for has_more".to_string()),
+                items: Err("no value supplied for items".to_string()),
+                next_cursor: Err("no value supplied for next_cursor".to_string()),
+            }
+        }
+    }
+    impl DialoguePage {
+        pub fn has_more<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.has_more = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for has_more: {e}")
+                });
+            self
+        }
+        pub fn items<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::DialogueSummary>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.items = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for items: {e}"));
+            self
+        }
+        pub fn next_cursor<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.next_cursor = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for next_cursor: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialoguePage> for super::DialoguePage {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialoguePage,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                has_more: value.has_more?,
+                items: value.items?,
+                next_cursor: value.next_cursor?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialoguePage> for DialoguePage {
+        fn from(value: super::DialoguePage) -> Self {
+            Self {
+                has_more: Ok(value.has_more),
+                items: Ok(value.items),
+                next_cursor: Ok(value.next_cursor),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialoguePlanRequest {
+        agenda: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        beats: ::std::result::Result<u16, ::std::string::String>,
+        current: ::std::result::Result<
+            ::std::option::Option<super::DialoguePlanRequestCurrent>,
+            ::std::string::String,
+        >,
+        document: ::std::result::Result<
+            super::DialogueDefinition,
+            ::std::string::String,
+        >,
+        frontier: ::std::result::Result<
+            ::std::option::Option<super::PlanFragment>,
+            ::std::string::String,
+        >,
+        goals_met: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        history: ::std::result::Result<
+            ::std::vec::Vec<super::DialogueEntry>,
+            ::std::string::String,
+        >,
+        id_prefix: ::std::result::Result<::std::string::String, ::std::string::String>,
+        npc: ::std::result::Result<super::DialoguePlanRequestNpc, ::std::string::String>,
+        open_topics: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        player_topic: ::std::result::Result<
+            ::std::option::Option<super::DialoguePlanRequestPlayerTopic>,
+            ::std::string::String,
+        >,
+        reason: ::std::result::Result<super::PlanReason, ::std::string::String>,
+        turns: ::std::result::Result<u16, ::std::string::String>,
+        visited: ::std::result::Result<
+            ::std::vec::Vec<super::VisitedBeat>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for DialoguePlanRequest {
+        fn default() -> Self {
+            Self {
+                agenda: Ok(Default::default()),
+                beats: Err("no value supplied for beats".to_string()),
+                current: Ok(Default::default()),
+                document: Err("no value supplied for document".to_string()),
+                frontier: Ok(Default::default()),
+                goals_met: Ok(Default::default()),
+                history: Ok(Default::default()),
+                id_prefix: Err("no value supplied for id_prefix".to_string()),
+                npc: Err("no value supplied for npc".to_string()),
+                open_topics: Ok(Default::default()),
+                player_topic: Ok(Default::default()),
+                reason: Err("no value supplied for reason".to_string()),
+                turns: Err("no value supplied for turns".to_string()),
+                visited: Ok(Default::default()),
+            }
+        }
+    }
+    impl DialoguePlanRequest {
+        pub fn agenda<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.agenda = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for agenda: {e}"));
+            self
+        }
+        pub fn beats<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u16>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.beats = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for beats: {e}"));
+            self
+        }
+        pub fn current<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::DialoguePlanRequestCurrent>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.current = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for current: {e}")
+                });
+            self
+        }
+        pub fn document<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.document = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for document: {e}")
+                });
+            self
+        }
+        pub fn frontier<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::PlanFragment>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.frontier = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for frontier: {e}")
+                });
+            self
+        }
+        pub fn goals_met<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.goals_met = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for goals_met: {e}")
+                });
+            self
+        }
+        pub fn history<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::DialogueEntry>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.history = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for history: {e}")
+                });
+            self
+        }
+        pub fn id_prefix<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id_prefix = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for id_prefix: {e}")
+                });
+            self
+        }
+        pub fn npc<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialoguePlanRequestNpc>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.npc = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for npc: {e}"));
+            self
+        }
+        pub fn open_topics<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.open_topics = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for open_topics: {e}")
+                });
+            self
+        }
+        pub fn player_topic<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::DialoguePlanRequestPlayerTopic>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.player_topic = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for player_topic: {e}")
+                });
+            self
+        }
+        pub fn reason<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PlanReason>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.reason = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for reason: {e}"));
+            self
+        }
+        pub fn turns<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u16>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.turns = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for turns: {e}"));
+            self
+        }
+        pub fn visited<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::VisitedBeat>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.visited = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for visited: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialoguePlanRequest> for super::DialoguePlanRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialoguePlanRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                agenda: value.agenda?,
+                beats: value.beats?,
+                current: value.current?,
+                document: value.document?,
+                frontier: value.frontier?,
+                goals_met: value.goals_met?,
+                history: value.history?,
+                id_prefix: value.id_prefix?,
+                npc: value.npc?,
+                open_topics: value.open_topics?,
+                player_topic: value.player_topic?,
+                reason: value.reason?,
+                turns: value.turns?,
+                visited: value.visited?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialoguePlanRequest> for DialoguePlanRequest {
+        fn from(value: super::DialoguePlanRequest) -> Self {
+            Self {
+                agenda: Ok(value.agenda),
+                beats: Ok(value.beats),
+                current: Ok(value.current),
+                document: Ok(value.document),
+                frontier: Ok(value.frontier),
+                goals_met: Ok(value.goals_met),
+                history: Ok(value.history),
+                id_prefix: Ok(value.id_prefix),
+                npc: Ok(value.npc),
+                open_topics: Ok(value.open_topics),
+                player_topic: Ok(value.player_topic),
+                reason: Ok(value.reason),
+                turns: Ok(value.turns),
+                visited: Ok(value.visited),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueSummary {
+        active_revision: ::std::result::Result<
+            ::std::option::Option<i32>,
+            ::std::string::String,
+        >,
+        checkpoint_count: ::std::result::Result<i32, ::std::string::String>,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        has_draft: ::std::result::Result<bool, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        ir_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        npc_count: ::std::result::Result<i32, ::std::string::String>,
+        updated_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueSummary {
+        fn default() -> Self {
+            Self {
+                active_revision: Err(
+                    "no value supplied for active_revision".to_string(),
+                ),
+                checkpoint_count: Err(
+                    "no value supplied for checkpoint_count".to_string(),
+                ),
+                created_at: Err("no value supplied for created_at".to_string()),
+                has_draft: Err("no value supplied for has_draft".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                ir_id: Err("no value supplied for ir_id".to_string()),
+                name: Err("no value supplied for name".to_string()),
+                npc_count: Err("no value supplied for npc_count".to_string()),
+                updated_at: Err("no value supplied for updated_at".to_string()),
+            }
+        }
+    }
+    impl DialogueSummary {
+        pub fn active_revision<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<i32>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.active_revision = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for active_revision: {e}")
+                });
+            self
+        }
+        pub fn checkpoint_count<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.checkpoint_count = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for checkpoint_count: {e}")
+                });
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn has_draft<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.has_draft = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for has_draft: {e}")
+                });
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn ir_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ir_id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for ir_id: {e}"));
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn npc_count<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.npc_count = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for npc_count: {e}")
+                });
+            self
+        }
+        pub fn updated_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.updated_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for updated_at: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueSummary> for super::DialogueSummary {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueSummary,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                active_revision: value.active_revision?,
+                checkpoint_count: value.checkpoint_count?,
+                created_at: value.created_at?,
+                has_draft: value.has_draft?,
+                id: value.id?,
+                ir_id: value.ir_id?,
+                name: value.name?,
+                npc_count: value.npc_count?,
+                updated_at: value.updated_at?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueSummary> for DialogueSummary {
+        fn from(value: super::DialogueSummary) -> Self {
+            Self {
+                active_revision: Ok(value.active_revision),
+                checkpoint_count: Ok(value.checkpoint_count),
+                created_at: Ok(value.created_at),
+                has_draft: Ok(value.has_draft),
+                id: Ok(value.id),
+                ir_id: Ok(value.ir_id),
+                name: Ok(value.name),
+                npc_count: Ok(value.npc_count),
+                updated_at: Ok(value.updated_at),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueTopic {
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueTopic {
+        fn default() -> Self {
+            Self {
+                id: Err("no value supplied for id".to_string()),
+            }
+        }
+    }
+    impl DialogueTopic {
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueTopic> for super::DialogueTopic {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueTopic,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { id: value.id? })
+        }
+    }
+    impl ::std::convert::From<super::DialogueTopic> for DialogueTopic {
+        fn from(value: super::DialogueTopic) -> Self {
+            Self { id: Ok(value.id) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueTransition {
+        edge: ::std::result::Result<::std::string::String, ::std::string::String>,
+        to: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueTransition {
+        fn default() -> Self {
+            Self {
+                edge: Err("no value supplied for edge".to_string()),
+                to: Err("no value supplied for to".to_string()),
+            }
+        }
+    }
+    impl DialogueTransition {
+        pub fn edge<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.edge = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for edge: {e}"));
+            self
+        }
+        pub fn to<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.to = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for to: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueTransition> for super::DialogueTransition {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueTransition,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                edge: value.edge?,
+                to: value.to?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueTransition> for DialogueTransition {
+        fn from(value: super::DialogueTransition) -> Self {
+            Self {
+                edge: Ok(value.edge),
+                to: Ok(value.to),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueTurnRequest {
+        checkpoint: ::std::result::Result<
+            ::std::option::Option<super::GraphCheckpoint>,
+            ::std::string::String,
+        >,
+        edges: ::std::result::Result<
+            ::std::vec::Vec<super::GraphEdge>,
+            ::std::string::String,
+        >,
+        facts: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, super::FactValue>,
+            ::std::string::String,
+        >,
+        history: ::std::result::Result<
+            ::std::vec::Vec<super::DialogueEntry>,
+            ::std::string::String,
+        >,
+        level: ::std::result::Result<::std::num::NonZeroU8, ::std::string::String>,
+        line: ::std::result::Result<
+            super::DialogueTurnRequestLine,
+            ::std::string::String,
+        >,
+        npc: ::std::result::Result<super::DialogueNpc, ::std::string::String>,
+        pedagogy: ::std::result::Result<super::Pedagogy, ::std::string::String>,
+        scene: ::std::result::Result<
+            ::std::option::Option<super::DialogueTurnRequestScene>,
+            ::std::string::String,
+        >,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueTurnRequest {
+        fn default() -> Self {
+            Self {
+                checkpoint: Ok(Default::default()),
+                edges: Ok(Default::default()),
+                facts: Ok(Default::default()),
+                history: Ok(Default::default()),
+                level: Err("no value supplied for level".to_string()),
+                line: Err("no value supplied for line".to_string()),
+                npc: Err("no value supplied for npc".to_string()),
+                pedagogy: Ok(super::defaults::dialogue_turn_request_pedagogy()),
+                scene: Ok(Default::default()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl DialogueTurnRequest {
+        pub fn checkpoint<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::GraphCheckpoint>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.checkpoint = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for checkpoint: {e}")
+                });
+            self
+        }
+        pub fn edges<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::GraphEdge>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.edges = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for edges: {e}"));
+            self
+        }
+        pub fn facts<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<::std::string::String, super::FactValue>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.facts = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for facts: {e}"));
+            self
+        }
+        pub fn history<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::DialogueEntry>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.history = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for history: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn line<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueTurnRequestLine>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.line = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for line: {e}"));
+            self
+        }
+        pub fn npc<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueNpc>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.npc = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for npc: {e}"));
+            self
+        }
+        pub fn pedagogy<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::Pedagogy>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.pedagogy = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for pedagogy: {e}")
+                });
+            self
+        }
+        pub fn scene<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::DialogueTurnRequestScene>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scene = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scene: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueTurnRequest> for super::DialogueTurnRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueTurnRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                checkpoint: value.checkpoint?,
+                edges: value.edges?,
+                facts: value.facts?,
+                history: value.history?,
+                level: value.level?,
+                line: value.line?,
+                npc: value.npc?,
+                pedagogy: value.pedagogy?,
+                scene: value.scene?,
+                source_lang: value.source_lang?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueTurnRequest> for DialogueTurnRequest {
+        fn from(value: super::DialogueTurnRequest) -> Self {
+            Self {
+                checkpoint: Ok(value.checkpoint),
+                edges: Ok(value.edges),
+                facts: Ok(value.facts),
+                history: Ok(value.history),
+                level: Ok(value.level),
+                line: Ok(value.line),
+                npc: Ok(value.npc),
+                pedagogy: Ok(value.pedagogy),
+                scene: Ok(value.scene),
+                source_lang: Ok(value.source_lang),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct DialogueWarning {
+        code: ::std::result::Result<super::DialogueWarningCode, ::std::string::String>,
+        path: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for DialogueWarning {
+        fn default() -> Self {
+            Self {
+                code: Err("no value supplied for code".to_string()),
+                path: Err("no value supplied for path".to_string()),
+            }
+        }
+    }
+    impl DialogueWarning {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueWarningCode>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn path<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.path = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for path: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<DialogueWarning> for super::DialogueWarning {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: DialogueWarning,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                path: value.path?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::DialogueWarning> for DialogueWarning {
+        fn from(value: super::DialogueWarning) -> Self {
+            Self {
+                code: Ok(value.code),
+                path: Ok(value.path),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct EmbedPlayerLink {
+        carried: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, i64>,
+            ::std::string::String,
+        >,
+        kept: ::std::result::Result<
+            ::std::collections::HashMap<::std::string::String, i64>,
+            ::std::string::String,
+        >,
+        linked_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        previous_subject: ::std::result::Result<
+            ::std::string::String,
+            ::std::string::String,
+        >,
+        scopes: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        status: ::std::result::Result<super::LinkStatus, ::std::string::String>,
+        subject: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for EmbedPlayerLink {
+        fn default() -> Self {
+            Self {
+                carried: Err("no value supplied for carried".to_string()),
+                kept: Err("no value supplied for kept".to_string()),
+                linked_at: Err("no value supplied for linked_at".to_string()),
+                previous_subject: Err(
+                    "no value supplied for previous_subject".to_string(),
+                ),
+                scopes: Err("no value supplied for scopes".to_string()),
+                status: Err("no value supplied for status".to_string()),
+                subject: Err("no value supplied for subject".to_string()),
+            }
+        }
+    }
+    impl EmbedPlayerLink {
+        pub fn carried<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<::std::string::String, i64>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.carried = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for carried: {e}")
+                });
+            self
+        }
+        pub fn kept<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::collections::HashMap<::std::string::String, i64>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.kept = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for kept: {e}"));
+            self
+        }
+        pub fn linked_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.linked_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for linked_at: {e}")
+                });
+            self
+        }
+        pub fn previous_subject<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.previous_subject = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for previous_subject: {e}")
+                });
+            self
+        }
+        pub fn scopes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scopes = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scopes: {e}"));
+            self
+        }
+        pub fn status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::LinkStatus>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.status = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for status: {e}"));
+            self
+        }
+        pub fn subject<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.subject = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for subject: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<EmbedPlayerLink> for super::EmbedPlayerLink {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: EmbedPlayerLink,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                carried: value.carried?,
+                kept: value.kept?,
+                linked_at: value.linked_at?,
+                previous_subject: value.previous_subject?,
+                scopes: value.scopes?,
+                status: value.status?,
+                subject: value.subject?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::EmbedPlayerLink> for EmbedPlayerLink {
+        fn from(value: super::EmbedPlayerLink) -> Self {
+            Self {
+                carried: Ok(value.carried),
+                kept: Ok(value.kept),
+                linked_at: Ok(value.linked_at),
+                previous_subject: Ok(value.previous_subject),
+                scopes: Ok(value.scopes),
+                status: Ok(value.status),
+                subject: Ok(value.subject),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct EmbedToken {
+        account_linked: ::std::result::Result<bool, ::std::string::String>,
+        expires_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        expires_in: ::std::result::Result<u32, ::std::string::String>,
+        scopes: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        subject: ::std::result::Result<::std::string::String, ::std::string::String>,
+        token: ::std::result::Result<::std::string::String, ::std::string::String>,
+        update_available: ::std::result::Result<
+            ::std::option::Option<super::UpdateAvailable>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for EmbedToken {
+        fn default() -> Self {
+            Self {
+                account_linked: Err("no value supplied for account_linked".to_string()),
+                expires_at: Err("no value supplied for expires_at".to_string()),
+                expires_in: Err("no value supplied for expires_in".to_string()),
+                scopes: Err("no value supplied for scopes".to_string()),
+                subject: Err("no value supplied for subject".to_string()),
+                token: Err("no value supplied for token".to_string()),
+                update_available: Ok(Default::default()),
+            }
+        }
+    }
+    impl EmbedToken {
+        pub fn account_linked<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.account_linked = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for account_linked: {e}")
+                });
+            self
+        }
+        pub fn expires_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.expires_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for expires_at: {e}")
+                });
+            self
+        }
+        pub fn expires_in<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.expires_in = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for expires_in: {e}")
+                });
+            self
+        }
+        pub fn scopes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scopes = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scopes: {e}"));
+            self
+        }
+        pub fn subject<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.subject = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for subject: {e}")
+                });
+            self
+        }
+        pub fn token<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.token = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for token: {e}"));
+            self
+        }
+        pub fn update_available<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::UpdateAvailable>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.update_available = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for update_available: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<EmbedToken> for super::EmbedToken {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: EmbedToken,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                account_linked: value.account_linked?,
+                expires_at: value.expires_at?,
+                expires_in: value.expires_in?,
+                scopes: value.scopes?,
+                subject: value.subject?,
+                token: value.token?,
+                update_available: value.update_available?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::EmbedToken> for EmbedToken {
+        fn from(value: super::EmbedToken) -> Self {
+            Self {
+                account_linked: Ok(value.account_linked),
+                expires_at: Ok(value.expires_at),
+                expires_in: Ok(value.expires_in),
+                scopes: Ok(value.scopes),
+                subject: Ok(value.subject),
+                token: Ok(value.token),
+                update_available: Ok(value.update_available),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct EmbedTokenRequest {
+        embed_version: ::std::result::Result<
+            ::std::option::Option<super::EmbedTokenRequestEmbedVersion>,
+            ::std::string::String,
+        >,
+        origin: ::std::result::Result<
+            ::std::option::Option<super::EmbedTokenRequestOrigin>,
+            ::std::string::String,
+        >,
+        player_ref: ::std::result::Result<
+            super::EmbedTokenRequestPlayerRef,
+            ::std::string::String,
+        >,
+        scopes: ::std::result::Result<
+            ::std::option::Option<::std::vec::Vec<super::EmbedTokenRequestScopesItem>>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for EmbedTokenRequest {
+        fn default() -> Self {
+            Self {
+                embed_version: Ok(Default::default()),
+                origin: Ok(Default::default()),
+                player_ref: Err("no value supplied for player_ref".to_string()),
+                scopes: Ok(Default::default()),
+            }
+        }
+    }
+    impl EmbedTokenRequest {
+        pub fn embed_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::EmbedTokenRequestEmbedVersion>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.embed_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for embed_version: {e}")
+                });
+            self
+        }
+        pub fn origin<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::EmbedTokenRequestOrigin>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.origin = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for origin: {e}"));
+            self
+        }
+        pub fn player_ref<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::EmbedTokenRequestPlayerRef>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.player_ref = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for player_ref: {e}")
+                });
+            self
+        }
+        pub fn scopes<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<
+                    ::std::vec::Vec<super::EmbedTokenRequestScopesItem>,
+                >,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scopes = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scopes: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<EmbedTokenRequest> for super::EmbedTokenRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: EmbedTokenRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                embed_version: value.embed_version?,
+                origin: value.origin?,
+                player_ref: value.player_ref?,
+                scopes: value.scopes?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::EmbedTokenRequest> for EmbedTokenRequest {
+        fn from(value: super::EmbedTokenRequest) -> Self {
+            Self {
+                embed_version: Ok(value.embed_version),
+                origin: Ok(value.origin),
+                player_ref: Ok(value.player_ref),
+                scopes: Ok(value.scopes),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Error {
+        code: ::std::result::Result<::std::string::String, ::std::string::String>,
+        error: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for Error {
+        fn default() -> Self {
+            Self {
+                code: Err("no value supplied for code".to_string()),
+                error: Err("no value supplied for error".to_string()),
+            }
+        }
+    }
+    impl Error {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn error<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.error = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for error: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Error> for super::Error {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Error,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                error: value.error?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Error> for Error {
+        fn from(value: super::Error) -> Self {
+            Self {
+                code: Ok(value.code),
+                error: Ok(value.error),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct EventEnvelope {
+        api_version: ::std::result::Result<::std::string::String, ::std::string::String>,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        data: ::std::result::Result<
+            ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        subject: ::std::result::Result<::std::string::String, ::std::string::String>,
+        type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for EventEnvelope {
+        fn default() -> Self {
+            Self {
+                api_version: Err("no value supplied for api_version".to_string()),
+                created_at: Err("no value supplied for created_at".to_string()),
+                data: Err("no value supplied for data".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                subject: Err("no value supplied for subject".to_string()),
+                type_: Err("no value supplied for type_".to_string()),
+            }
+        }
+    }
+    impl EventEnvelope {
+        pub fn api_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.api_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for api_version: {e}")
+                });
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn data<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.data = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for data: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn subject<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.subject = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for subject: {e}")
+                });
+            self
+        }
+        pub fn type_<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.type_ = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for type_: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<EventEnvelope> for super::EventEnvelope {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: EventEnvelope,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                api_version: value.api_version?,
+                created_at: value.created_at?,
+                data: value.data?,
+                id: value.id?,
+                subject: value.subject?,
+                type_: value.type_?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::EventEnvelope> for EventEnvelope {
+        fn from(value: super::EventEnvelope) -> Self {
+            Self {
+                api_version: Ok(value.api_version),
+                created_at: Ok(value.created_at),
+                data: Ok(value.data),
+                id: Ok(value.id),
+                subject: Ok(value.subject),
+                type_: Ok(value.type_),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct EventPage {
+        has_more: ::std::result::Result<bool, ::std::string::String>,
+        items: ::std::result::Result<
+            ::std::vec::Vec<super::EventEnvelope>,
+            ::std::string::String,
+        >,
+        next_cursor: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for EventPage {
+        fn default() -> Self {
+            Self {
+                has_more: Err("no value supplied for has_more".to_string()),
+                items: Err("no value supplied for items".to_string()),
+                next_cursor: Err("no value supplied for next_cursor".to_string()),
+            }
+        }
+    }
+    impl EventPage {
+        pub fn has_more<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.has_more = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for has_more: {e}")
+                });
+            self
+        }
+        pub fn items<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::EventEnvelope>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.items = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for items: {e}"));
+            self
+        }
+        pub fn next_cursor<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.next_cursor = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for next_cursor: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<EventPage> for super::EventPage {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: EventPage,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                has_more: value.has_more?,
+                items: value.items?,
+                next_cursor: value.next_cursor?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::EventPage> for EventPage {
+        fn from(value: super::EventPage) -> Self {
+            Self {
+                has_more: Ok(value.has_more),
+                items: Ok(value.items),
+                next_cursor: Ok(value.next_cursor),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Exit {
+        detour: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        to: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for Exit {
+        fn default() -> Self {
+            Self {
+                detour: Ok(Default::default()),
+                to: Err("no value supplied for to".to_string()),
+            }
+        }
+    }
+    impl Exit {
+        pub fn detour<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.detour = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for detour: {e}"));
+            self
+        }
+        pub fn to<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.to = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for to: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Exit> for super::Exit {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Exit,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                detour: value.detour?,
+                to: value.to?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Exit> for Exit {
+        fn from(value: super::Exit) -> Self {
+            Self {
+                detour: Ok(value.detour),
+                to: Ok(value.to),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct GraphCheckpoint {
+        goal: ::std::result::Result<super::GraphCheckpointGoal, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        may_disclose: ::std::result::Result<
+            ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            ::std::string::String,
+        >,
+        steer: ::std::result::Result<
+            ::std::option::Option<super::GraphCheckpointSteer>,
+            ::std::string::String,
+        >,
+        topics: ::std::result::Result<
+            ::std::vec::Vec<super::GraphTopic>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for GraphCheckpoint {
+        fn default() -> Self {
+            Self {
+                goal: Err("no value supplied for goal".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                may_disclose: Ok(Default::default()),
+                steer: Ok(Default::default()),
+                topics: Ok(Default::default()),
+            }
+        }
+    }
+    impl GraphCheckpoint {
+        pub fn goal<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::GraphCheckpointGoal>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.goal = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for goal: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn may_disclose<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.may_disclose = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for may_disclose: {e}")
+                });
+            self
+        }
+        pub fn steer<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::GraphCheckpointSteer>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.steer = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for steer: {e}"));
+            self
+        }
+        pub fn topics<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::GraphTopic>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.topics = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for topics: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<GraphCheckpoint> for super::GraphCheckpoint {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: GraphCheckpoint,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                goal: value.goal?,
+                id: value.id?,
+                may_disclose: value.may_disclose?,
+                steer: value.steer?,
+                topics: value.topics?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::GraphCheckpoint> for GraphCheckpoint {
+        fn from(value: super::GraphCheckpoint) -> Self {
+            Self {
+                goal: Ok(value.goal),
+                id: Ok(value.id),
+                may_disclose: Ok(value.may_disclose),
+                steer: Ok(value.steer),
+                topics: Ok(value.topics),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct GraphEdge {
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        to: ::std::result::Result<::std::string::String, ::std::string::String>,
+        when: ::std::result::Result<super::GraphEdgeWhen, ::std::string::String>,
+    }
+    impl ::std::default::Default for GraphEdge {
+        fn default() -> Self {
+            Self {
+                id: Err("no value supplied for id".to_string()),
+                to: Err("no value supplied for to".to_string()),
+                when: Err("no value supplied for when".to_string()),
+            }
+        }
+    }
+    impl GraphEdge {
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn to<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.to = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for to: {e}"));
+            self
+        }
+        pub fn when<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::GraphEdgeWhen>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.when = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for when: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<GraphEdge> for super::GraphEdge {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: GraphEdge,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                id: value.id?,
+                to: value.to?,
+                when: value.when?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::GraphEdge> for GraphEdge {
+        fn from(value: super::GraphEdge) -> Self {
+            Self {
+                id: Ok(value.id),
+                to: Ok(value.to),
+                when: Ok(value.when),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct GraphTopic {
+        about: ::std::result::Result<super::GraphTopicAbout, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for GraphTopic {
+        fn default() -> Self {
+            Self {
+                about: Err("no value supplied for about".to_string()),
+                id: Err("no value supplied for id".to_string()),
+            }
+        }
+    }
+    impl GraphTopic {
+        pub fn about<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::GraphTopicAbout>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.about = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for about: {e}"));
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<GraphTopic> for super::GraphTopic {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: GraphTopic,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                about: value.about?,
+                id: value.id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::GraphTopic> for GraphTopic {
+        fn from(value: super::GraphTopic) -> Self {
+            Self {
+                about: Ok(value.about),
+                id: Ok(value.id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct InboundEventAccepted {
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        reaction: ::std::result::Result<
+            ::std::option::Option<super::ReactionReport>,
+            ::std::string::String,
+        >,
+        type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for InboundEventAccepted {
+        fn default() -> Self {
+            Self {
+                created_at: Err("no value supplied for created_at".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                reaction: Ok(Default::default()),
+                type_: Err("no value supplied for type_".to_string()),
+            }
+        }
+    }
+    impl InboundEventAccepted {
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn reaction<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::ReactionReport>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.reaction = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for reaction: {e}")
+                });
+            self
+        }
+        pub fn type_<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.type_ = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for type_: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<InboundEventAccepted> for super::InboundEventAccepted {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: InboundEventAccepted,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                created_at: value.created_at?,
+                id: value.id?,
+                reaction: value.reaction?,
+                type_: value.type_?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::InboundEventAccepted> for InboundEventAccepted {
+        fn from(value: super::InboundEventAccepted) -> Self {
+            Self {
+                created_at: Ok(value.created_at),
+                id: Ok(value.id),
+                reaction: Ok(value.reaction),
+                type_: Ok(value.type_),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct LessonPlan {
+        ai_generated: ::std::result::Result<bool, ::std::string::String>,
+        completed_at: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        content: ::std::result::Result<
+            ::std::option::Option<super::LessonPlanContent>,
+            ::std::string::String,
+        >,
+        created_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        level: ::std::result::Result<u8, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        status: ::std::result::Result<super::PlanStatus, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        title: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for LessonPlan {
+        fn default() -> Self {
+            Self {
+                ai_generated: Err("no value supplied for ai_generated".to_string()),
+                completed_at: Ok(Default::default()),
+                content: Ok(Default::default()),
+                created_at: Err("no value supplied for created_at".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                level: Err("no value supplied for level".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                status: Err("no value supplied for status".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+                title: Ok(Default::default()),
+            }
+        }
+    }
+    impl LessonPlan {
+        pub fn ai_generated<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ai_generated = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for ai_generated: {e}")
+                });
+            self
+        }
+        pub fn completed_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.completed_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for completed_at: {e}")
+                });
+            self
+        }
+        pub fn content<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::LessonPlanContent>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.content = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for content: {e}")
+                });
+            self
+        }
+        pub fn created_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.created_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for created_at: {e}")
+                });
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PlanStatus>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.status = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for status: {e}"));
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+        pub fn title<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.title = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for title: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<LessonPlan> for super::LessonPlan {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: LessonPlan,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                ai_generated: value.ai_generated?,
+                completed_at: value.completed_at?,
+                content: value.content?,
+                created_at: value.created_at?,
+                id: value.id?,
+                level: value.level?,
+                source_lang: value.source_lang?,
+                status: value.status?,
+                target_lang: value.target_lang?,
+                title: value.title?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::LessonPlan> for LessonPlan {
+        fn from(value: super::LessonPlan) -> Self {
+            Self {
+                ai_generated: Ok(value.ai_generated),
+                completed_at: Ok(value.completed_at),
+                content: Ok(value.content),
+                created_at: Ok(value.created_at),
+                id: Ok(value.id),
+                level: Ok(value.level),
+                source_lang: Ok(value.source_lang),
+                status: Ok(value.status),
+                target_lang: Ok(value.target_lang),
+                title: Ok(value.title),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct LessonPlanContent {
+        introduction: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        learning_objectives: ::std::result::Result<
+            ::std::vec::Vec<::std::string::String>,
+            ::std::string::String,
+        >,
+        sets: ::std::result::Result<
+            ::std::vec::Vec<super::PlanSet>,
+            ::std::string::String,
+        >,
+        vocabulary: ::std::result::Result<
+            ::std::vec::Vec<super::PlanWord>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for LessonPlanContent {
+        fn default() -> Self {
+            Self {
+                introduction: Ok(Default::default()),
+                learning_objectives: Err(
+                    "no value supplied for learning_objectives".to_string(),
+                ),
+                sets: Err("no value supplied for sets".to_string()),
+                vocabulary: Err("no value supplied for vocabulary".to_string()),
+            }
+        }
+    }
+    impl LessonPlanContent {
+        pub fn introduction<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.introduction = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for introduction: {e}")
+                });
+            self
+        }
+        pub fn learning_objectives<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.learning_objectives = value
+                .try_into()
+                .map_err(|e| {
+                    format!(
+                        "error converting supplied value for learning_objectives: {e}"
+                    )
+                });
+            self
+        }
+        pub fn sets<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::PlanSet>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sets = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for sets: {e}"));
+            self
+        }
+        pub fn vocabulary<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::PlanWord>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.vocabulary = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for vocabulary: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<LessonPlanContent> for super::LessonPlanContent {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: LessonPlanContent,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                introduction: value.introduction?,
+                learning_objectives: value.learning_objectives?,
+                sets: value.sets?,
+                vocabulary: value.vocabulary?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::LessonPlanContent> for LessonPlanContent {
+        fn from(value: super::LessonPlanContent) -> Self {
+            Self {
+                introduction: Ok(value.introduction),
+                learning_objectives: Ok(value.learning_objectives),
+                sets: Ok(value.sets),
+                vocabulary: Ok(value.vocabulary),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct LessonPlanCreateRequest {
+        context: ::std::result::Result<::std::string::String, ::std::string::String>,
+        level: ::std::result::Result<u8, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for LessonPlanCreateRequest {
+        fn default() -> Self {
+            Self {
+                context: Err("no value supplied for context".to_string()),
+                level: Err("no value supplied for level".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl LessonPlanCreateRequest {
+        pub fn context<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.context = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for context: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<LessonPlanCreateRequest>
+    for super::LessonPlanCreateRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: LessonPlanCreateRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                context: value.context?,
+                level: value.level?,
+                source_lang: value.source_lang?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::LessonPlanCreateRequest>
+    for LessonPlanCreateRequest {
+        fn from(value: super::LessonPlanCreateRequest) -> Self {
+            Self {
+                context: Ok(value.context),
+                level: Ok(value.level),
+                source_lang: Ok(value.source_lang),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct LessonPlanFailedData {
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        reason: ::std::result::Result<super::PlanFailReason, ::std::string::String>,
+    }
+    impl ::std::default::Default for LessonPlanFailedData {
+        fn default() -> Self {
+            Self {
+                plan_id: Err("no value supplied for plan_id".to_string()),
+                reason: Err("no value supplied for reason".to_string()),
+            }
+        }
+    }
+    impl LessonPlanFailedData {
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+        pub fn reason<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PlanFailReason>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.reason = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for reason: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<LessonPlanFailedData> for super::LessonPlanFailedData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: LessonPlanFailedData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                plan_id: value.plan_id?,
+                reason: value.reason?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::LessonPlanFailedData> for LessonPlanFailedData {
+        fn from(value: super::LessonPlanFailedData) -> Self {
+            Self {
+                plan_id: Ok(value.plan_id),
+                reason: Ok(value.reason),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct LessonPlanReadyData {
+        level: ::std::result::Result<i16, ::std::string::String>,
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        status: ::std::result::Result<super::PlanReadyStatus, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        title: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for LessonPlanReadyData {
+        fn default() -> Self {
+            Self {
+                level: Err("no value supplied for level".to_string()),
+                plan_id: Err("no value supplied for plan_id".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                status: Err("no value supplied for status".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+                title: Err("no value supplied for title".to_string()),
+            }
+        }
+    }
+    impl LessonPlanReadyData {
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i16>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PlanReadyStatus>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.status = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for status: {e}"));
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+        pub fn title<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.title = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for title: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<LessonPlanReadyData> for super::LessonPlanReadyData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: LessonPlanReadyData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                level: value.level?,
+                plan_id: value.plan_id?,
+                source_lang: value.source_lang?,
+                status: value.status?,
+                target_lang: value.target_lang?,
+                title: value.title?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::LessonPlanReadyData> for LessonPlanReadyData {
+        fn from(value: super::LessonPlanReadyData) -> Self {
+            Self {
+                level: Ok(value.level),
+                plan_id: Ok(value.plan_id),
+                source_lang: Ok(value.source_lang),
+                status: Ok(value.status),
+                target_lang: Ok(value.target_lang),
+                title: Ok(value.title),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Notice {
+        code: ::std::result::Result<::std::string::String, ::std::string::String>,
+        message: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for Notice {
+        fn default() -> Self {
+            Self {
+                code: Err("no value supplied for code".to_string()),
+                message: Err("no value supplied for message".to_string()),
+            }
+        }
+    }
+    impl Notice {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn message<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.message = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for message: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Notice> for super::Notice {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Notice,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                message: value.message?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Notice> for Notice {
+        fn from(value: super::Notice) -> Self {
+            Self {
+                code: Ok(value.code),
+                message: Ok(value.message),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Npc {
+        name: ::std::result::Result<super::NpcName, ::std::string::String>,
+        persona: ::std::result::Result<
+            ::std::option::Option<super::NpcPersona>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for Npc {
+        fn default() -> Self {
+            Self {
+                name: Err("no value supplied for name".to_string()),
+                persona: Ok(Default::default()),
+            }
+        }
+    }
+    impl Npc {
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::NpcName>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+        pub fn persona<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::NpcPersona>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.persona = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for persona: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Npc> for super::Npc {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Npc,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                name: value.name?,
+                persona: value.persona?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Npc> for Npc {
+        fn from(value: super::Npc) -> Self {
+            Self {
+                name: Ok(value.name),
+                persona: Ok(value.persona),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct NpcDisposition {
+        initiative: ::std::result::Result<f64, ::std::string::String>,
+        suggestibility: ::std::result::Result<f64, ::std::string::String>,
+    }
+    impl ::std::default::Default for NpcDisposition {
+        fn default() -> Self {
+            Self {
+                initiative: Err("no value supplied for initiative".to_string()),
+                suggestibility: Err("no value supplied for suggestibility".to_string()),
+            }
+        }
+    }
+    impl NpcDisposition {
+        pub fn initiative<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<f64>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.initiative = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for initiative: {e}")
+                });
+            self
+        }
+        pub fn suggestibility<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<f64>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.suggestibility = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for suggestibility: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<NpcDisposition> for super::NpcDisposition {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: NpcDisposition,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                initiative: value.initiative?,
+                suggestibility: value.suggestibility?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::NpcDisposition> for NpcDisposition {
+        fn from(value: super::NpcDisposition) -> Self {
+            Self {
+                initiative: Ok(value.initiative),
+                suggestibility: Ok(value.suggestibility),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct NpcLanguage {
+        code: ::std::result::Result<super::NpcLanguageCode, ::std::string::String>,
+        comprehension: ::std::result::Result<
+            ::std::num::NonZeroU8,
+            ::std::string::String,
+        >,
+        speaking: ::std::result::Result<::std::num::NonZeroU8, ::std::string::String>,
+    }
+    impl ::std::default::Default for NpcLanguage {
+        fn default() -> Self {
+            Self {
+                code: Err("no value supplied for code".to_string()),
+                comprehension: Err("no value supplied for comprehension".to_string()),
+                speaking: Err("no value supplied for speaking".to_string()),
+            }
+        }
+    }
+    impl NpcLanguage {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::NpcLanguageCode>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn comprehension<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.comprehension = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for comprehension: {e}")
+                });
+            self
+        }
+        pub fn speaking<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.speaking = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for speaking: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<NpcLanguage> for super::NpcLanguage {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: NpcLanguage,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                comprehension: value.comprehension?,
+                speaking: value.speaking?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::NpcLanguage> for NpcLanguage {
+        fn from(value: super::NpcLanguage) -> Self {
+            Self {
+                code: Ok(value.code),
+                comprehension: Ok(value.comprehension),
+                speaking: Ok(value.speaking),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanFragment {
+        anchor: ::std::result::Result<::std::string::String, ::std::string::String>,
+        beats: ::std::result::Result<
+            ::std::vec::Vec<super::Beat>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for PlanFragment {
+        fn default() -> Self {
+            Self {
+                anchor: Err("no value supplied for anchor".to_string()),
+                beats: Err("no value supplied for beats".to_string()),
+            }
+        }
+    }
+    impl PlanFragment {
+        pub fn anchor<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.anchor = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for anchor: {e}"));
+            self
+        }
+        pub fn beats<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::Beat>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.beats = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for beats: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanFragment> for super::PlanFragment {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanFragment,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                anchor: value.anchor?,
+                beats: value.beats?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanFragment> for PlanFragment {
+        fn from(value: super::PlanFragment) -> Self {
+            Self {
+                anchor: Ok(value.anchor),
+                beats: Ok(value.beats),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanPending {
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        status: ::std::result::Result<super::PlanStatus, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanPending {
+        fn default() -> Self {
+            Self {
+                plan_id: Err("no value supplied for plan_id".to_string()),
+                status: Err("no value supplied for status".to_string()),
+            }
+        }
+    }
+    impl PlanPending {
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+        pub fn status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PlanStatus>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.status = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for status: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanPending> for super::PlanPending {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanPending,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                plan_id: value.plan_id?,
+                status: value.status?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanPending> for PlanPending {
+        fn from(value: super::PlanPending) -> Self {
+            Self {
+                plan_id: Ok(value.plan_id),
+                status: Ok(value.status),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanPhase {
+        attempt: ::std::result::Result<u8, ::std::string::String>,
+        phase: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanPhase {
+        fn default() -> Self {
+            Self {
+                attempt: Err("no value supplied for attempt".to_string()),
+                phase: Err("no value supplied for phase".to_string()),
+            }
+        }
+    }
+    impl PlanPhase {
+        pub fn attempt<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.attempt = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for attempt: {e}")
+                });
+            self
+        }
+        pub fn phase<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.phase = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for phase: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanPhase> for super::PlanPhase {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanPhase,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                attempt: value.attempt?,
+                phase: value.phase?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanPhase> for PlanPhase {
+        fn from(value: super::PlanPhase) -> Self {
+            Self {
+                attempt: Ok(value.attempt),
+                phase: Ok(value.phase),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanQuestion {
+        answer: ::std::result::Result<::std::string::String, ::std::string::String>,
+        explanation: ::std::result::Result<::std::string::String, ::std::string::String>,
+        hint: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        options: ::std::result::Result<
+            ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            ::std::string::String,
+        >,
+        prompt: ::std::result::Result<::std::string::String, ::std::string::String>,
+        type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanQuestion {
+        fn default() -> Self {
+            Self {
+                answer: Err("no value supplied for answer".to_string()),
+                explanation: Err("no value supplied for explanation".to_string()),
+                hint: Ok(Default::default()),
+                options: Ok(Default::default()),
+                prompt: Err("no value supplied for prompt".to_string()),
+                type_: Err("no value supplied for type_".to_string()),
+            }
+        }
+    }
+    impl PlanQuestion {
+        pub fn answer<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.answer = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for answer: {e}"));
+            self
+        }
+        pub fn explanation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.explanation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for explanation: {e}")
+                });
+            self
+        }
+        pub fn hint<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.hint = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for hint: {e}"));
+            self
+        }
+        pub fn options<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.options = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for options: {e}")
+                });
+            self
+        }
+        pub fn prompt<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.prompt = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for prompt: {e}"));
+            self
+        }
+        pub fn type_<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.type_ = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for type_: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanQuestion> for super::PlanQuestion {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanQuestion,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                answer: value.answer?,
+                explanation: value.explanation?,
+                hint: value.hint?,
+                options: value.options?,
+                prompt: value.prompt?,
+                type_: value.type_?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanQuestion> for PlanQuestion {
+        fn from(value: super::PlanQuestion) -> Self {
+            Self {
+                answer: Ok(value.answer),
+                explanation: Ok(value.explanation),
+                hint: Ok(value.hint),
+                options: Ok(value.options),
+                prompt: Ok(value.prompt),
+                type_: Ok(value.type_),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanResult {
+        plan: ::std::result::Result<super::LessonPlan, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanResult {
+        fn default() -> Self {
+            Self {
+                plan: Err("no value supplied for plan".to_string()),
+            }
+        }
+    }
+    impl PlanResult {
+        pub fn plan<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::LessonPlan>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for plan: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanResult> for super::PlanResult {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanResult,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { plan: value.plan? })
+        }
+    }
+    impl ::std::convert::From<super::PlanResult> for PlanResult {
+        fn from(value: super::PlanResult) -> Self {
+            Self { plan: Ok(value.plan) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanSet {
+        context: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        number: ::std::result::Result<u8, ::std::string::String>,
+        questions: ::std::result::Result<
+            ::std::vec::Vec<super::PlanQuestion>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for PlanSet {
+        fn default() -> Self {
+            Self {
+                context: Ok(Default::default()),
+                number: Err("no value supplied for number".to_string()),
+                questions: Err("no value supplied for questions".to_string()),
+            }
+        }
+    }
+    impl PlanSet {
+        pub fn context<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.context = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for context: {e}")
+                });
+            self
+        }
+        pub fn number<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.number = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for number: {e}"));
+            self
+        }
+        pub fn questions<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::PlanQuestion>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.questions = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for questions: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanSet> for super::PlanSet {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanSet,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                context: value.context?,
+                number: value.number?,
+                questions: value.questions?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanSet> for PlanSet {
+        fn from(value: super::PlanSet) -> Self {
+            Self {
+                context: Ok(value.context),
+                number: Ok(value.number),
+                questions: Ok(value.questions),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanStarted {
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanStarted {
+        fn default() -> Self {
+            Self {
+                plan_id: Err("no value supplied for plan_id".to_string()),
+            }
+        }
+    }
+    impl PlanStarted {
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanStarted> for super::PlanStarted {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanStarted,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { plan_id: value.plan_id? })
+        }
+    }
+    impl ::std::convert::From<super::PlanStarted> for PlanStarted {
+        fn from(value: super::PlanStarted) -> Self {
+            Self { plan_id: Ok(value.plan_id) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PlanWord {
+        pronunciation: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        translation: ::std::result::Result<::std::string::String, ::std::string::String>,
+        word: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for PlanWord {
+        fn default() -> Self {
+            Self {
+                pronunciation: Ok(Default::default()),
+                translation: Err("no value supplied for translation".to_string()),
+                word: Err("no value supplied for word".to_string()),
+            }
+        }
+    }
+    impl PlanWord {
+        pub fn pronunciation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.pronunciation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for pronunciation: {e}")
+                });
+            self
+        }
+        pub fn translation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.translation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for translation: {e}")
+                });
+            self
+        }
+        pub fn word<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.word = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for word: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PlanWord> for super::PlanWord {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PlanWord,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                pronunciation: value.pronunciation?,
+                translation: value.translation?,
+                word: value.word?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PlanWord> for PlanWord {
+        fn from(value: super::PlanWord) -> Self {
+            Self {
+                pronunciation: Ok(value.pronunciation),
+                translation: Ok(value.translation),
+                word: Ok(value.word),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PracticeCompletedData {
+        completed: ::std::result::Result<bool, ::std::string::String>,
+        items: ::std::result::Result<
+            ::std::vec::Vec<super::PracticeItem>,
+            ::std::string::String,
+        >,
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for PracticeCompletedData {
+        fn default() -> Self {
+            Self {
+                completed: Err("no value supplied for completed".to_string()),
+                items: Err("no value supplied for items".to_string()),
+                plan_id: Err("no value supplied for plan_id".to_string()),
+            }
+        }
+    }
+    impl PracticeCompletedData {
+        pub fn completed<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.completed = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for completed: {e}")
+                });
+            self
+        }
+        pub fn items<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::PracticeItem>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.items = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for items: {e}"));
+            self
+        }
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PracticeCompletedData>
+    for super::PracticeCompletedData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PracticeCompletedData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                completed: value.completed?,
+                items: value.items?,
+                plan_id: value.plan_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PracticeCompletedData> for PracticeCompletedData {
+        fn from(value: super::PracticeCompletedData) -> Self {
+            Self {
+                completed: Ok(value.completed),
+                items: Ok(value.items),
+                plan_id: Ok(value.plan_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct PracticeItem {
+        outcome: ::std::result::Result<super::PracticeOutcome, ::std::string::String>,
+        question: ::std::result::Result<u8, ::std::string::String>,
+        set_number: ::std::result::Result<::std::num::NonZeroU8, ::std::string::String>,
+    }
+    impl ::std::default::Default for PracticeItem {
+        fn default() -> Self {
+            Self {
+                outcome: Err("no value supplied for outcome".to_string()),
+                question: Err("no value supplied for question".to_string()),
+                set_number: Err("no value supplied for set_number".to_string()),
+            }
+        }
+    }
+    impl PracticeItem {
+        pub fn outcome<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::PracticeOutcome>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.outcome = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for outcome: {e}")
+                });
+            self
+        }
+        pub fn question<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.question = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for question: {e}")
+                });
+            self
+        }
+        pub fn set_number<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.set_number = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for set_number: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<PracticeItem> for super::PracticeItem {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: PracticeItem,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                outcome: value.outcome?,
+                question: value.question?,
+                set_number: value.set_number?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::PracticeItem> for PracticeItem {
+        fn from(value: super::PracticeItem) -> Self {
+            Self {
+                outcome: Ok(value.outcome),
+                question: Ok(value.question),
+                set_number: Ok(value.set_number),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct ReactionReport {
+        code: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        error: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        plan_id: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        plan_status: ::std::result::Result<
+            ::std::option::Option<super::PlanStatus>,
+            ::std::string::String,
+        >,
+        status: ::std::result::Result<super::ReactionStatus, ::std::string::String>,
+    }
+    impl ::std::default::Default for ReactionReport {
+        fn default() -> Self {
+            Self {
+                code: Ok(Default::default()),
+                error: Ok(Default::default()),
+                plan_id: Ok(Default::default()),
+                plan_status: Ok(Default::default()),
+                status: Err("no value supplied for status".to_string()),
+            }
+        }
+    }
+    impl ReactionReport {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn error<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.error = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for error: {e}"));
+            self
+        }
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+        pub fn plan_status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::PlanStatus>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_status = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_status: {e}")
+                });
+            self
+        }
+        pub fn status<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::ReactionStatus>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.status = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for status: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<ReactionReport> for super::ReactionReport {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: ReactionReport,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                error: value.error?,
+                plan_id: value.plan_id?,
+                plan_status: value.plan_status?,
+                status: value.status?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::ReactionReport> for ReactionReport {
+        fn from(value: super::ReactionReport) -> Self {
+            Self {
+                code: Ok(value.code),
+                error: Ok(value.error),
+                plan_id: Ok(value.plan_id),
+                plan_status: Ok(value.plan_status),
+                status: Ok(value.status),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct RenameCanvasRequest {
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for RenameCanvasRequest {
+        fn default() -> Self {
+            Self {
+                name: Err("no value supplied for name".to_string()),
+            }
+        }
+    }
+    impl RenameCanvasRequest {
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<RenameCanvasRequest> for super::RenameCanvasRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: RenameCanvasRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { name: value.name? })
+        }
+    }
+    impl ::std::convert::From<super::RenameCanvasRequest> for RenameCanvasRequest {
+        fn from(value: super::RenameCanvasRequest) -> Self {
+            Self { name: Ok(value.name) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct RenameDialogueRequest {
+        name: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for RenameDialogueRequest {
+        fn default() -> Self {
+            Self {
+                name: Err("no value supplied for name".to_string()),
+            }
+        }
+    }
+    impl RenameDialogueRequest {
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<RenameDialogueRequest>
+    for super::RenameDialogueRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: RenameDialogueRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { name: value.name? })
+        }
+    }
+    impl ::std::convert::From<super::RenameDialogueRequest> for RenameDialogueRequest {
+        fn from(value: super::RenameDialogueRequest) -> Self {
+            Self { name: Ok(value.name) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct SaveCanvasDraftRequest {
+        definition: ::std::result::Result<
+            super::CanvasDefinition,
+            ::std::string::String,
+        >,
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+        name: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for SaveCanvasDraftRequest {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                draft_version: Err("no value supplied for draft_version".to_string()),
+                name: Ok(Default::default()),
+            }
+        }
+    }
+    impl SaveCanvasDraftRequest {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::CanvasDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<SaveCanvasDraftRequest>
+    for super::SaveCanvasDraftRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: SaveCanvasDraftRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                draft_version: value.draft_version?,
+                name: value.name?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::SaveCanvasDraftRequest> for SaveCanvasDraftRequest {
+        fn from(value: super::SaveCanvasDraftRequest) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                draft_version: Ok(value.draft_version),
+                name: Ok(value.name),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct SaveDialogueDraftRequest {
+        definition: ::std::result::Result<
+            super::DialogueDefinition,
+            ::std::string::String,
+        >,
+        draft_version: ::std::result::Result<i32, ::std::string::String>,
+        name: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for SaveDialogueDraftRequest {
+        fn default() -> Self {
+            Self {
+                definition: Err("no value supplied for definition".to_string()),
+                draft_version: Err("no value supplied for draft_version".to_string()),
+                name: Ok(Default::default()),
+            }
+        }
+    }
+    impl SaveDialogueDraftRequest {
+        pub fn definition<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::DialogueDefinition>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.definition = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for definition: {e}")
+                });
+            self
+        }
+        pub fn draft_version<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<i32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.draft_version = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for draft_version: {e}")
+                });
+            self
+        }
+        pub fn name<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for name: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<SaveDialogueDraftRequest>
+    for super::SaveDialogueDraftRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: SaveDialogueDraftRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                definition: value.definition?,
+                draft_version: value.draft_version?,
+                name: value.name?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::SaveDialogueDraftRequest>
+    for SaveDialogueDraftRequest {
+        fn from(value: super::SaveDialogueDraftRequest) -> Self {
+            Self {
+                definition: Ok(value.definition),
+                draft_version: Ok(value.draft_version),
+                name: Ok(value.name),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct StreamError {
+        code: ::std::result::Result<::std::string::String, ::std::string::String>,
+        message: ::std::result::Result<::std::string::String, ::std::string::String>,
+        plan_id: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for StreamError {
+        fn default() -> Self {
+            Self {
+                code: Err("no value supplied for code".to_string()),
+                message: Err("no value supplied for message".to_string()),
+                plan_id: Ok(Default::default()),
+            }
+        }
+    }
+    impl StreamError {
+        pub fn code<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.code = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for code: {e}"));
+            self
+        }
+        pub fn message<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.message = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for message: {e}")
+                });
+            self
+        }
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<StreamError> for super::StreamError {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: StreamError,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                code: value.code?,
+                message: value.message?,
+                plan_id: value.plan_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::StreamError> for StreamError {
+        fn from(value: super::StreamError) -> Self {
+            Self {
+                code: Ok(value.code),
+                message: Ok(value.message),
+                plan_id: Ok(value.plan_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct TurnDelta {
+        text: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for TurnDelta {
+        fn default() -> Self {
+            Self {
+                text: Err("no value supplied for text".to_string()),
+            }
+        }
+    }
+    impl TurnDelta {
+        pub fn text<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.text = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for text: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<TurnDelta> for super::TurnDelta {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: TurnDelta,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { text: value.text? })
+        }
+    }
+    impl ::std::convert::From<super::TurnDelta> for TurnDelta {
+        fn from(value: super::TurnDelta) -> Self {
+            Self { text: Ok(value.text) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct TurnEntry {
+        content: ::std::result::Result<::std::string::String, ::std::string::String>,
+        role: ::std::result::Result<super::TurnRole, ::std::string::String>,
+    }
+    impl ::std::default::Default for TurnEntry {
+        fn default() -> Self {
+            Self {
+                content: Err("no value supplied for content".to_string()),
+                role: Err("no value supplied for role".to_string()),
+            }
+        }
+    }
+    impl TurnEntry {
+        pub fn content<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.content = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for content: {e}")
+                });
+            self
+        }
+        pub fn role<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::TurnRole>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.role = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for role: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<TurnEntry> for super::TurnEntry {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: TurnEntry,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                content: value.content?,
+                role: value.role?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::TurnEntry> for TurnEntry {
+        fn from(value: super::TurnEntry) -> Self {
+            Self {
+                content: Ok(value.content),
+                role: Ok(value.role),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct TutorTurnRequest {
+        character: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        history: ::std::result::Result<
+            ::std::vec::Vec<super::TurnEntry>,
+            ::std::string::String,
+        >,
+        level: ::std::result::Result<::std::option::Option<u8>, ::std::string::String>,
+        message: ::std::result::Result<::std::string::String, ::std::string::String>,
+        situation: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for TutorTurnRequest {
+        fn default() -> Self {
+            Self {
+                character: Ok(Default::default()),
+                history: Ok(Default::default()),
+                level: Ok(Default::default()),
+                message: Err("no value supplied for message".to_string()),
+                situation: Ok(Default::default()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl TutorTurnRequest {
+        pub fn character<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.character = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for character: {e}")
+                });
+            self
+        }
+        pub fn history<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::TurnEntry>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.history = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for history: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<u8>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn message<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.message = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for message: {e}")
+                });
+            self
+        }
+        pub fn situation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.situation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for situation: {e}")
+                });
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<TutorTurnRequest> for super::TutorTurnRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: TutorTurnRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                character: value.character?,
+                history: value.history?,
+                level: value.level?,
+                message: value.message?,
+                situation: value.situation?,
+                source_lang: value.source_lang?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::TutorTurnRequest> for TutorTurnRequest {
+        fn from(value: super::TutorTurnRequest) -> Self {
+            Self {
+                character: Ok(value.character),
+                history: Ok(value.history),
+                level: Ok(value.level),
+                message: Ok(value.message),
+                situation: Ok(value.situation),
+                source_lang: Ok(value.source_lang),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct UpdateAvailable {
+        deprecated: ::std::result::Result<bool, ::std::string::String>,
+        latest: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        message: ::std::result::Result<
+            ::std::option::Option<super::UpdateAvailableMessage>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for UpdateAvailable {
+        fn default() -> Self {
+            Self {
+                deprecated: Err("no value supplied for deprecated".to_string()),
+                latest: Err("no value supplied for latest".to_string()),
+                message: Err("no value supplied for message".to_string()),
+            }
+        }
+    }
+    impl UpdateAvailable {
+        pub fn deprecated<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.deprecated = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for deprecated: {e}")
+                });
+            self
+        }
+        pub fn latest<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.latest = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for latest: {e}"));
+            self
+        }
+        pub fn message<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::option::Option<super::UpdateAvailableMessage>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.message = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for message: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<UpdateAvailable> for super::UpdateAvailable {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: UpdateAvailable,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                deprecated: value.deprecated?,
+                latest: value.latest?,
+                message: value.message?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::UpdateAvailable> for UpdateAvailable {
+        fn from(value: super::UpdateAvailable) -> Self {
+            Self {
+                deprecated: Ok(value.deprecated),
+                latest: Ok(value.latest),
+                message: Ok(value.message),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct Usage {
+        allowance: ::std::result::Result<
+            ::std::vec::Vec<super::AllowanceRow>,
+            ::std::string::String,
+        >,
+        ledger: ::std::result::Result<
+            ::std::option::Option<super::UsageLedger>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for Usage {
+        fn default() -> Self {
+            Self {
+                allowance: Err("no value supplied for allowance".to_string()),
+                ledger: Ok(Default::default()),
+            }
+        }
+    }
+    impl Usage {
+        pub fn allowance<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::AllowanceRow>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.allowance = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for allowance: {e}")
+                });
+            self
+        }
+        pub fn ledger<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::UsageLedger>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ledger = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for ledger: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<Usage> for super::Usage {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: Usage,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                allowance: value.allowance?,
+                ledger: value.ledger?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::Usage> for Usage {
+        fn from(value: super::Usage) -> Self {
+            Self {
+                allowance: Ok(value.allowance),
+                ledger: Ok(value.ledger),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct UsageLedger {
+        calls: ::std::result::Result<u64, ::std::string::String>,
+        since: ::std::result::Result<::std::string::String, ::std::string::String>,
+        units: ::std::result::Result<u64, ::std::string::String>,
+    }
+    impl ::std::default::Default for UsageLedger {
+        fn default() -> Self {
+            Self {
+                calls: Err("no value supplied for calls".to_string()),
+                since: Err("no value supplied for since".to_string()),
+                units: Err("no value supplied for units".to_string()),
+            }
+        }
+    }
+    impl UsageLedger {
+        pub fn calls<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u64>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.calls = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for calls: {e}"));
+            self
+        }
+        pub fn since<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.since = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for since: {e}"));
+            self
+        }
+        pub fn units<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u64>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.units = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for units: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<UsageLedger> for super::UsageLedger {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: UsageLedger,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                calls: value.calls?,
+                since: value.since?,
+                units: value.units?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::UsageLedger> for UsageLedger {
+        fn from(value: super::UsageLedger) -> Self {
+            Self {
+                calls: Ok(value.calls),
+                since: Ok(value.since),
+                units: Ok(value.units),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct UsageThresholdReachedData {
+        client_id: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        month: ::std::result::Result<::std::string::String, ::std::string::String>,
+        scope: ::std::result::Result<super::ThresholdScope, ::std::string::String>,
+        threshold_pct: ::std::result::Result<
+            super::UsageThresholdReachedDataThresholdPct,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for UsageThresholdReachedData {
+        fn default() -> Self {
+            Self {
+                client_id: Ok(Default::default()),
+                month: Err("no value supplied for month".to_string()),
+                scope: Err("no value supplied for scope".to_string()),
+                threshold_pct: Err("no value supplied for threshold_pct".to_string()),
+            }
+        }
+    }
+    impl UsageThresholdReachedData {
+        pub fn client_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.client_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for client_id: {e}")
+                });
+            self
+        }
+        pub fn month<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.month = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for month: {e}"));
+            self
+        }
+        pub fn scope<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::ThresholdScope>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scope = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scope: {e}"));
+            self
+        }
+        pub fn threshold_pct<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::UsageThresholdReachedDataThresholdPct>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.threshold_pct = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for threshold_pct: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<UsageThresholdReachedData>
+    for super::UsageThresholdReachedData {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: UsageThresholdReachedData,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                client_id: value.client_id?,
+                month: value.month?,
+                scope: value.scope?,
+                threshold_pct: value.threshold_pct?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::UsageThresholdReachedData>
+    for UsageThresholdReachedData {
+        fn from(value: super::UsageThresholdReachedData) -> Self {
+            Self {
+                client_id: Ok(value.client_id),
+                month: Ok(value.month),
+                scope: Ok(value.scope),
+                threshold_pct: Ok(value.threshold_pct),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VersionDetail {
+        asyncapi: ::std::result::Result<super::VersionSpec, ::std::string::String>,
+        history: ::std::result::Result<
+            ::std::vec::Vec<super::VersionHistoryEntry>,
+            ::std::string::String,
+        >,
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        lts: ::std::result::Result<bool, ::std::string::String>,
+        minted_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        spec: ::std::result::Result<super::VersionSpec, ::std::string::String>,
+        state: ::std::result::Result<super::VersionState, ::std::string::String>,
+        summary: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        sunset_at: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for VersionDetail {
+        fn default() -> Self {
+            Self {
+                asyncapi: Err("no value supplied for asyncapi".to_string()),
+                history: Err("no value supplied for history".to_string()),
+                id: Err("no value supplied for id".to_string()),
+                lts: Err("no value supplied for lts".to_string()),
+                minted_at: Err("no value supplied for minted_at".to_string()),
+                spec: Err("no value supplied for spec".to_string()),
+                state: Err("no value supplied for state".to_string()),
+                summary: Err("no value supplied for summary".to_string()),
+                sunset_at: Err("no value supplied for sunset_at".to_string()),
+            }
+        }
+    }
+    impl VersionDetail {
+        pub fn asyncapi<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VersionSpec>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.asyncapi = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for asyncapi: {e}")
+                });
+            self
+        }
+        pub fn history<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::VersionHistoryEntry>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.history = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for history: {e}")
+                });
+            self
+        }
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn lts<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.lts = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for lts: {e}"));
+            self
+        }
+        pub fn minted_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.minted_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for minted_at: {e}")
+                });
+            self
+        }
+        pub fn spec<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VersionSpec>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.spec = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for spec: {e}"));
+            self
+        }
+        pub fn state<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VersionState>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.state = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for state: {e}"));
+            self
+        }
+        pub fn summary<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.summary = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for summary: {e}")
+                });
+            self
+        }
+        pub fn sunset_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sunset_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for sunset_at: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VersionDetail> for super::VersionDetail {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VersionDetail,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                asyncapi: value.asyncapi?,
+                history: value.history?,
+                id: value.id?,
+                lts: value.lts?,
+                minted_at: value.minted_at?,
+                spec: value.spec?,
+                state: value.state?,
+                summary: value.summary?,
+                sunset_at: value.sunset_at?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VersionDetail> for VersionDetail {
+        fn from(value: super::VersionDetail) -> Self {
+            Self {
+                asyncapi: Ok(value.asyncapi),
+                history: Ok(value.history),
+                id: Ok(value.id),
+                lts: Ok(value.lts),
+                minted_at: Ok(value.minted_at),
+                spec: Ok(value.spec),
+                state: Ok(value.state),
+                summary: Ok(value.summary),
+                sunset_at: Ok(value.sunset_at),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VersionHistoryEntry {
+        at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        state: ::std::result::Result<super::VersionState, ::std::string::String>,
+    }
+    impl ::std::default::Default for VersionHistoryEntry {
+        fn default() -> Self {
+            Self {
+                at: Err("no value supplied for at".to_string()),
+                state: Err("no value supplied for state".to_string()),
+            }
+        }
+    }
+    impl VersionHistoryEntry {
+        pub fn at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.at = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for at: {e}"));
+            self
+        }
+        pub fn state<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VersionState>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.state = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for state: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VersionHistoryEntry> for super::VersionHistoryEntry {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VersionHistoryEntry,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                at: value.at?,
+                state: value.state?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VersionHistoryEntry> for VersionHistoryEntry {
+        fn from(value: super::VersionHistoryEntry) -> Self {
+            Self {
+                at: Ok(value.at),
+                state: Ok(value.state),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VersionList {
+        current: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        development: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        versions: ::std::result::Result<
+            ::std::vec::Vec<super::VersionSummary>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for VersionList {
+        fn default() -> Self {
+            Self {
+                current: Err("no value supplied for current".to_string()),
+                development: Err("no value supplied for development".to_string()),
+                versions: Err("no value supplied for versions".to_string()),
+            }
+        }
+    }
+    impl VersionList {
+        pub fn current<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.current = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for current: {e}")
+                });
+            self
+        }
+        pub fn development<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.development = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for development: {e}")
+                });
+            self
+        }
+        pub fn versions<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::VersionSummary>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.versions = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for versions: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VersionList> for super::VersionList {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VersionList,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                current: value.current?,
+                development: value.development?,
+                versions: value.versions?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VersionList> for VersionList {
+        fn from(value: super::VersionList) -> Self {
+            Self {
+                current: Ok(value.current),
+                development: Ok(value.development),
+                versions: Ok(value.versions),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VersionSpec {
+        sha256: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        url: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for VersionSpec {
+        fn default() -> Self {
+            Self {
+                sha256: Err("no value supplied for sha256".to_string()),
+                url: Err("no value supplied for url".to_string()),
+            }
+        }
+    }
+    impl VersionSpec {
+        pub fn sha256<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sha256 = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for sha256: {e}"));
+            self
+        }
+        pub fn url<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.url = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for url: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VersionSpec> for super::VersionSpec {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VersionSpec,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                sha256: value.sha256?,
+                url: value.url?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VersionSpec> for VersionSpec {
+        fn from(value: super::VersionSpec) -> Self {
+            Self {
+                sha256: Ok(value.sha256),
+                url: Ok(value.url),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VersionSummary {
+        id: ::std::result::Result<::std::string::String, ::std::string::String>,
+        lts: ::std::result::Result<bool, ::std::string::String>,
+        minted_at: ::std::result::Result<::std::string::String, ::std::string::String>,
+        state: ::std::result::Result<super::VersionState, ::std::string::String>,
+        sunset_at: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for VersionSummary {
+        fn default() -> Self {
+            Self {
+                id: Err("no value supplied for id".to_string()),
+                lts: Err("no value supplied for lts".to_string()),
+                minted_at: Err("no value supplied for minted_at".to_string()),
+                state: Err("no value supplied for state".to_string()),
+                sunset_at: Err("no value supplied for sunset_at".to_string()),
+            }
+        }
+    }
+    impl VersionSummary {
+        pub fn id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for id: {e}"));
+            self
+        }
+        pub fn lts<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.lts = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for lts: {e}"));
+            self
+        }
+        pub fn minted_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.minted_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for minted_at: {e}")
+                });
+            self
+        }
+        pub fn state<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VersionState>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.state = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for state: {e}"));
+            self
+        }
+        pub fn sunset_at<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sunset_at = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for sunset_at: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VersionSummary> for super::VersionSummary {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VersionSummary,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                id: value.id?,
+                lts: value.lts?,
+                minted_at: value.minted_at?,
+                state: value.state?,
+                sunset_at: value.sunset_at?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VersionSummary> for VersionSummary {
+        fn from(value: super::VersionSummary) -> Self {
+            Self {
+                id: Ok(value.id),
+                lts: Ok(value.lts),
+                minted_at: Ok(value.minted_at),
+                state: Ok(value.state),
+                sunset_at: Ok(value.sunset_at),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VisitedBeat {
+        atom: ::std::result::Result<super::AtomKind, ::std::string::String>,
+        topic: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for VisitedBeat {
+        fn default() -> Self {
+            Self {
+                atom: Err("no value supplied for atom".to_string()),
+                topic: Ok(Default::default()),
+            }
+        }
+    }
+    impl VisitedBeat {
+        pub fn atom<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::AtomKind>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.atom = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for atom: {e}"));
+            self
+        }
+        pub fn topic<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.topic = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for topic: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VisitedBeat> for super::VisitedBeat {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VisitedBeat,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                atom: value.atom?,
+                topic: value.topic?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VisitedBeat> for VisitedBeat {
+        fn from(value: super::VisitedBeat) -> Self {
+            Self {
+                atom: Ok(value.atom),
+                topic: Ok(value.topic),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VocabExample {
+        sentence: ::std::result::Result<::std::string::String, ::std::string::String>,
+        translation: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for VocabExample {
+        fn default() -> Self {
+            Self {
+                sentence: Err("no value supplied for sentence".to_string()),
+                translation: Err("no value supplied for translation".to_string()),
+            }
+        }
+    }
+    impl VocabExample {
+        pub fn sentence<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.sentence = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for sentence: {e}")
+                });
+            self
+        }
+        pub fn translation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.translation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for translation: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VocabExample> for super::VocabExample {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VocabExample,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                sentence: value.sentence?,
+                translation: value.translation?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VocabExample> for VocabExample {
+        fn from(value: super::VocabExample) -> Self {
+            Self {
+                sentence: Ok(value.sentence),
+                translation: Ok(value.translation),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VocabItem {
+        example: ::std::result::Result<
+            ::std::option::Option<super::VocabExample>,
+            ::std::string::String,
+        >,
+        image_url: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        pronunciation: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        reading: ::std::result::Result<
+            ::std::option::Option<::std::string::String>,
+            ::std::string::String,
+        >,
+        translation: ::std::result::Result<::std::string::String, ::std::string::String>,
+        word: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for VocabItem {
+        fn default() -> Self {
+            Self {
+                example: Ok(Default::default()),
+                image_url: Ok(Default::default()),
+                pronunciation: Ok(Default::default()),
+                reading: Ok(Default::default()),
+                translation: Err("no value supplied for translation".to_string()),
+                word: Err("no value supplied for word".to_string()),
+            }
+        }
+    }
+    impl VocabItem {
+        pub fn example<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::VocabExample>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.example = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for example: {e}")
+                });
+            self
+        }
+        pub fn image_url<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.image_url = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for image_url: {e}")
+                });
+            self
+        }
+        pub fn pronunciation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.pronunciation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for pronunciation: {e}")
+                });
+            self
+        }
+        pub fn reading<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.reading = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for reading: {e}")
+                });
+            self
+        }
+        pub fn translation<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.translation = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for translation: {e}")
+                });
+            self
+        }
+        pub fn word<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.word = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for word: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VocabItem> for super::VocabItem {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VocabItem,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                example: value.example?,
+                image_url: value.image_url?,
+                pronunciation: value.pronunciation?,
+                reading: value.reading?,
+                translation: value.translation?,
+                word: value.word?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VocabItem> for VocabItem {
+        fn from(value: super::VocabItem) -> Self {
+            Self {
+                example: Ok(value.example),
+                image_url: Ok(value.image_url),
+                pronunciation: Ok(value.pronunciation),
+                reading: Ok(value.reading),
+                translation: Ok(value.translation),
+                word: Ok(value.word),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VocabMeta {
+        ai_generated: ::std::result::Result<bool, ::std::string::String>,
+        count: ::std::result::Result<u32, ::std::string::String>,
+        framework: ::std::result::Result<::std::string::String, ::std::string::String>,
+        level: ::std::result::Result<u8, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for VocabMeta {
+        fn default() -> Self {
+            Self {
+                ai_generated: Err("no value supplied for ai_generated".to_string()),
+                count: Err("no value supplied for count".to_string()),
+                framework: Err("no value supplied for framework".to_string()),
+                level: Err("no value supplied for level".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl VocabMeta {
+        pub fn ai_generated<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.ai_generated = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for ai_generated: {e}")
+                });
+            self
+        }
+        pub fn count<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u32>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.count = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for count: {e}"));
+            self
+        }
+        pub fn framework<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.framework = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for framework: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VocabMeta> for super::VocabMeta {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VocabMeta,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                ai_generated: value.ai_generated?,
+                count: value.count?,
+                framework: value.framework?,
+                level: value.level?,
+                source_lang: value.source_lang?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VocabMeta> for VocabMeta {
+        fn from(value: super::VocabMeta) -> Self {
+            Self {
+                ai_generated: Ok(value.ai_generated),
+                count: Ok(value.count),
+                framework: Ok(value.framework),
+                level: Ok(value.level),
+                source_lang: Ok(value.source_lang),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VocabRequest {
+        count: ::std::result::Result<
+            ::std::option::Option<::std::num::NonZeroU8>,
+            ::std::string::String,
+        >,
+        level: ::std::result::Result<u8, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for VocabRequest {
+        fn default() -> Self {
+            Self {
+                count: Ok(Default::default()),
+                level: Err("no value supplied for level".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl VocabRequest {
+        pub fn count<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<::std::num::NonZeroU8>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.count = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for count: {e}"));
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<u8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VocabRequest> for super::VocabRequest {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VocabRequest,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                count: value.count?,
+                level: value.level?,
+                source_lang: value.source_lang?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::VocabRequest> for VocabRequest {
+        fn from(value: super::VocabRequest) -> Self {
+            Self {
+                count: Ok(value.count),
+                level: Ok(value.level),
+                source_lang: Ok(value.source_lang),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct VocabStarted {
+        meta: ::std::result::Result<super::VocabMeta, ::std::string::String>,
+    }
+    impl ::std::default::Default for VocabStarted {
+        fn default() -> Self {
+            Self {
+                meta: Err("no value supplied for meta".to_string()),
+            }
+        }
+    }
+    impl VocabStarted {
+        pub fn meta<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::VocabMeta>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.meta = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for meta: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<VocabStarted> for super::VocabStarted {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: VocabStarted,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self { meta: value.meta? })
+        }
+    }
+    impl ::std::convert::From<super::VocabStarted> for VocabStarted {
+        fn from(value: super::VocabStarted) -> Self {
+            Self { meta: Ok(value.meta) }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct WorldContextChanged {
+        generate: ::std::result::Result<
+            ::std::option::Option<bool>,
+            ::std::string::String,
+        >,
+        level: ::std::result::Result<::std::num::NonZeroU8, ::std::string::String>,
+        npc: ::std::result::Result<
+            ::std::option::Option<super::Npc>,
+            ::std::string::String,
+        >,
+        scene: ::std::result::Result<
+            super::WorldContextChangedScene,
+            ::std::string::String,
+        >,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        tags: ::std::result::Result<
+            ::std::vec::Vec<super::WorldContextChangedTagsItem>,
+            ::std::string::String,
+        >,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for WorldContextChanged {
+        fn default() -> Self {
+            Self {
+                generate: Ok(Default::default()),
+                level: Err("no value supplied for level".to_string()),
+                npc: Ok(Default::default()),
+                scene: Err("no value supplied for scene".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                tags: Ok(Default::default()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+            }
+        }
+    }
+    impl WorldContextChanged {
+        pub fn generate<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<bool>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.generate = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for generate: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn npc<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<super::Npc>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.npc = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for npc: {e}"));
+            self
+        }
+        pub fn scene<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::WorldContextChangedScene>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.scene = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for scene: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn tags<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::vec::Vec<super::WorldContextChangedTagsItem>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.tags = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for tags: {e}"));
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<WorldContextChanged> for super::WorldContextChanged {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: WorldContextChanged,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                generate: value.generate?,
+                level: value.level?,
+                npc: value.npc?,
+                scene: value.scene?,
+                source_lang: value.source_lang?,
+                tags: value.tags?,
+                target_lang: value.target_lang?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::WorldContextChanged> for WorldContextChanged {
+        fn from(value: super::WorldContextChanged) -> Self {
+            Self {
+                generate: Ok(value.generate),
+                level: Ok(value.level),
+                npc: Ok(value.npc),
+                scene: Ok(value.scene),
+                source_lang: Ok(value.source_lang),
+                tags: Ok(value.tags),
+                target_lang: Ok(value.target_lang),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct WorldPracticeCompleted {
+        completed: ::std::result::Result<bool, ::std::string::String>,
+        items: ::std::result::Result<
+            ::std::vec::Vec<super::PracticeItem>,
+            ::std::string::String,
+        >,
+        plan_id: ::std::result::Result<::std::string::String, ::std::string::String>,
+    }
+    impl ::std::default::Default for WorldPracticeCompleted {
+        fn default() -> Self {
+            Self {
+                completed: Ok(Default::default()),
+                items: Err("no value supplied for items".to_string()),
+                plan_id: Err("no value supplied for plan_id".to_string()),
+            }
+        }
+    }
+    impl WorldPracticeCompleted {
+        pub fn completed<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<bool>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.completed = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for completed: {e}")
+                });
+            self
+        }
+        pub fn items<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::vec::Vec<super::PracticeItem>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.items = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for items: {e}"));
+            self
+        }
+        pub fn plan_id<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.plan_id = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for plan_id: {e}")
+                });
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<WorldPracticeCompleted>
+    for super::WorldPracticeCompleted {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: WorldPracticeCompleted,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                completed: value.completed?,
+                items: value.items?,
+                plan_id: value.plan_id?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::WorldPracticeCompleted> for WorldPracticeCompleted {
+        fn from(value: super::WorldPracticeCompleted) -> Self {
+            Self {
+                completed: Ok(value.completed),
+                items: Ok(value.items),
+                plan_id: Ok(value.plan_id),
+            }
+        }
+    }
+    #[derive(Clone, Debug)]
+    pub struct WorldPracticeRequested {
+        generate: ::std::result::Result<
+            ::std::option::Option<bool>,
+            ::std::string::String,
+        >,
+        level: ::std::result::Result<::std::num::NonZeroU8, ::std::string::String>,
+        source_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        tags: ::std::result::Result<
+            ::std::vec::Vec<super::WorldPracticeRequestedTagsItem>,
+            ::std::string::String,
+        >,
+        target_lang: ::std::result::Result<::std::string::String, ::std::string::String>,
+        topic: ::std::result::Result<
+            super::WorldPracticeRequestedTopic,
+            ::std::string::String,
+        >,
+    }
+    impl ::std::default::Default for WorldPracticeRequested {
+        fn default() -> Self {
+            Self {
+                generate: Ok(Default::default()),
+                level: Err("no value supplied for level".to_string()),
+                source_lang: Err("no value supplied for source_lang".to_string()),
+                tags: Ok(Default::default()),
+                target_lang: Err("no value supplied for target_lang".to_string()),
+                topic: Err("no value supplied for topic".to_string()),
+            }
+        }
+    }
+    impl WorldPracticeRequested {
+        pub fn generate<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::option::Option<bool>>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.generate = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for generate: {e}")
+                });
+            self
+        }
+        pub fn level<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::num::NonZeroU8>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.level = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for level: {e}"));
+            self
+        }
+        pub fn source_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.source_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for source_lang: {e}")
+                });
+            self
+        }
+        pub fn tags<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<
+                ::std::vec::Vec<super::WorldPracticeRequestedTagsItem>,
+            >,
+            T::Error: ::std::fmt::Display,
+        {
+            self.tags = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for tags: {e}"));
+            self
+        }
+        pub fn target_lang<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<::std::string::String>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.target_lang = value
+                .try_into()
+                .map_err(|e| {
+                    format!("error converting supplied value for target_lang: {e}")
+                });
+            self
+        }
+        pub fn topic<T>(mut self, value: T) -> Self
+        where
+            T: ::std::convert::TryInto<super::WorldPracticeRequestedTopic>,
+            T::Error: ::std::fmt::Display,
+        {
+            self.topic = value
+                .try_into()
+                .map_err(|e| format!("error converting supplied value for topic: {e}"));
+            self
+        }
+    }
+    impl ::std::convert::TryFrom<WorldPracticeRequested>
+    for super::WorldPracticeRequested {
+        type Error = super::error::ConversionError;
+        fn try_from(
+            value: WorldPracticeRequested,
+        ) -> ::std::result::Result<Self, super::error::ConversionError> {
+            Ok(Self {
+                generate: value.generate?,
+                level: value.level?,
+                source_lang: value.source_lang?,
+                tags: value.tags?,
+                target_lang: value.target_lang?,
+                topic: value.topic?,
+            })
+        }
+    }
+    impl ::std::convert::From<super::WorldPracticeRequested> for WorldPracticeRequested {
+        fn from(value: super::WorldPracticeRequested) -> Self {
+            Self {
+                generate: Ok(value.generate),
+                level: Ok(value.level),
+                source_lang: Ok(value.source_lang),
+                tags: Ok(value.tags),
+                target_lang: Ok(value.target_lang),
+                topic: Ok(value.topic),
+            }
+        }
     }
 }
 /// Generation of default values for serde.

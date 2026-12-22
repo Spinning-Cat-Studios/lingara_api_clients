@@ -13,8 +13,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // After your apply: the draft_version you applied, whether every op
     // landed, and the object each node handle made. Replaying an activate
     // that already landed answers 409 canvas_conflict and writes nothing.
-    let objects = [("n1".to_owned(), CanvasObjectRef { id: "0b9e4c2d-7a1f-4e3b-9d8c-5f6a7b8c9d0e".into() })].into();
-    let request = ActivateCanvasRequest { draft_version: 4, outcome: CanvasActivationOutcome::Complete, objects };
+    let made: CanvasObjectRef = CanvasObjectRef::builder().id("0b9e4c2d-7a1f-4e3b-9d8c-5f6a7b8c9d0e").try_into()?;
+    let objects = std::collections::HashMap::from([("n1".to_owned(), made)]);
+    let request: ActivateCanvasRequest = ActivateCanvasRequest::builder()
+        .draft_version(4)
+        .outcome(CanvasActivationOutcome::Complete)
+        .objects(objects)
+        .try_into()?;
     let canvas = client.canvases().activate_canvas(canvas_id, &request).await?;
     println!("active revision {:?}", canvas.active.as_ref().map(|a| a.revision));
     // lingara:end

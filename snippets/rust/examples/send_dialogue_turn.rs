@@ -10,29 +10,24 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // lingara:begin sendDialogueTurn
     use std::num::NonZeroU8;
 
-    use lingara::models::{DialogueEntry, DialogueNpc, DialogueTurnRequest, Pedagogy, SendDialogueTurnEvent, Speaker};
+    use lingara::models::{DialogueEntry, DialogueNpc, DialogueNpcPersona, DialogueTurnRequest, Pedagogy, SendDialogueTurnEvent, Speaker};
 
     // One turn: at most 12 history entries, each and the line at most 500
     // characters. A turn is never retried, since each attempt spends NPC cells.
     let line = "饺子多少钱？";
-    let request = DialogueTurnRequest {
-        npc: DialogueNpc {
-            name: "Auntie Lin".parse()?,
-            persona: Some("a street-food vendor who likes to haggle".parse()?),
-            languages: None,
-            disposition: None,
-        },
-        source_lang: "en".into(),
-        target_lang: "zh".into(),
-        level: NonZeroU8::new(3).ok_or("level")?,
-        line: line.parse()?,
-        history: history.clone(),
-        scene: None,
-        pedagogy: Pedagogy::Subtle,
-        checkpoint: None,
-        edges: Vec::new(),
-        facts: Default::default(),
-    };
+    let request: DialogueTurnRequest = DialogueTurnRequest::builder()
+        .npc(
+            DialogueNpc::builder()
+                .name("Auntie Lin")
+                .persona("a street-food vendor who likes to haggle".parse::<DialogueNpcPersona>()?),
+        )
+        .source_lang("en")
+        .target_lang("zh")
+        .level(NonZeroU8::new(3).ok_or("level")?)
+        .line(line)
+        .history(history.clone())
+        .pedagogy(Pedagogy::Subtle)
+        .try_into()?;
     let mut turn = client.send_dialogue_turn(&request).await?;
     let mut reply = String::new();
     while let Some(event) = turn.next().await {
@@ -43,8 +38,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     // Send the reply back next turn, cut to its first 500 characters.
     let npc: String = reply.chars().take(500).collect();
-    history.push(DialogueEntry { speaker: Speaker::Player, text: line.parse()? });
-    history.push(DialogueEntry { speaker: Speaker::Npc, text: npc.parse()? });
+    history.push(DialogueEntry::builder().speaker(Speaker::Player).text(line).try_into()?);
+    history.push(DialogueEntry::builder().speaker(Speaker::Npc).text(npc.as_str()).try_into()?);
     if history.len() > 12 {
         history.drain(..history.len() - 12);
     }

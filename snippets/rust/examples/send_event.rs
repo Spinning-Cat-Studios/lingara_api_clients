@@ -12,15 +12,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use lingara::events::{InboundEvent, SendEventOptions};
     use lingara::models::{PlanStatus, WorldContextChanged};
 
-    let event = InboundEvent::WorldContextChanged(WorldContextChanged {
-        scene: "A night market after rain".parse()?,
-        npc: None,
-        source_lang: "en".into(),
-        target_lang: "zh".into(),
-        level: NonZeroU8::new(2).ok_or("level")?,
-        tags: Vec::new(),
-        generate: Some(true),
-    });
+    let event = InboundEvent::WorldContextChanged(
+        WorldContextChanged::builder()
+            .scene("A night market after rain")
+            .source_lang("en")
+            .target_lang("zh")
+            .level(NonZeroU8::new(2).ok_or("level")?)
+            .generate(true)
+            .try_into()?,
+    );
     // Your own key makes a resend after a crash safe; reuse it only for this event.
     let options = SendEventOptions { idempotency_key: Some("save-17/night-market".into()) };
     let accepted = client.send_event(&event, options).await?;

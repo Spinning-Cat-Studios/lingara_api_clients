@@ -14,7 +14,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dialogues = client.dialogues();
     let current = dialogues.get_dialogue(dialogue_id).await?;
     if let Some(draft) = &current.draft {
-        let request = ActivateDialogueRequest { draft_version: draft.draft_version };
+        let request: ActivateDialogueRequest = ActivateDialogueRequest::builder().draft_version(draft.draft_version).try_into()?;
         let activated = dialogues.activate_dialogue(dialogue_id, &request).await?;
         println!("active revision {:?}", activated.active.as_ref().map(|a| a.revision));
     }

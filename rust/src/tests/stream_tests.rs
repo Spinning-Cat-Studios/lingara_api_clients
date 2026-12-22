@@ -42,7 +42,7 @@ fn client(server: &FakeServer) -> Client {
 }
 
 fn vocab() -> VocabRequest {
-    VocabRequest { level: 2, source_lang: "en".into(), target_lang: "zh".into(), count: None }
+    VocabRequest::builder().level(2).source_lang("en").target_lang("zh").try_into().unwrap()
 }
 
 /// An in-memory body: each chunk after its delay, then the end.

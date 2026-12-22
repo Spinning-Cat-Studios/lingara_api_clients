@@ -11,7 +11,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use lingara::models::RenameCanvasRequest;
 
     // A PATCH: only the name changes, and no draft_version is needed.
-    let renamed = client.canvases().rename_canvas(canvas_id, &RenameCanvasRequest { name: "Lesson plan webhook".into() }).await?;
+    let request: RenameCanvasRequest = RenameCanvasRequest::builder().name("Lesson plan webhook").try_into()?;
+    let renamed = client.canvases().rename_canvas(canvas_id, &request).await?;
     println!("now called {}", renamed.name);
     // lingara:end
     Ok(())

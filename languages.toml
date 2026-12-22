@@ -9,6 +9,11 @@
 # makes this list readable with grep -E '^id = "[a-z]+"$' as well as a TOML
 # parser, and `check` refuses any other spelling.
 
+# ADR 19.12.26f: publish-maven restores the Gradle homes the same run's
+# dry-run saved, and `check` holds release.yml to both halves. Opt-in: the
+# repos that install release-manifest from a clients tag leave it unset.
+gradle_cache = true
+
 [[language]]
 id = "typescript"
 registry = "npm"

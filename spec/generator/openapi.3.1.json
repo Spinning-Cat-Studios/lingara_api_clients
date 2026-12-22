@@ -2,10 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Lingara API",
-    "version": "2026-11-current-crayfish",
+    "version": "2026-12-festive-robin",
     "description": "Generate vocabulary lists and lesson plans, and hold tutor conversations, in the languages Lingara teaches. Each call is paid for by the client that makes it: an `allowance` client spends its owner's allowance, and a `metered` client is billed for its usage.",
     "x-lingara-view": {
-      "source": "backend@911796dfd667d6f5f5e944c4e0388a3c9895131d",
+      "source": "backend@ac9d5a5a9eacaffd38168ac53876b4a165f272f0",
       "from": "3.2.0"
     }
   },
@@ -5035,6 +5035,14 @@
               "type": "string"
             },
             "maxItems": 3
+          },
+          "player_topic": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 48
           },
           "visited": {
             "type": "array",

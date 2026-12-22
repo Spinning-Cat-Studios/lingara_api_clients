@@ -7,19 +7,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .build()?;
 
     // lingara:begin createEmbedToken
-    use lingara::models::{EmbedTokenRequest, EmbedTokenRequestScopesItem};
+    use lingara::models::{EmbedTokenRequest, EmbedTokenRequestEmbedVersion, EmbedTokenRequestScopesItem};
 
     // On your server, from a metered client holding embed:mint. The token
     // (lgr_et_…) lives 900 s and is never refreshed: mint again when the
     // player's device asks. Pass on the Lingara-Embed-Version header the
     // player kit sent, to be told when that build is out of date.
     let embed_version = "1.1.0";
-    let request = EmbedTokenRequest {
-        player_ref: "player-1001".parse()?,
-        scopes: Some(vec![EmbedTokenRequestScopesItem::EmbedPlay, EmbedTokenRequestScopesItem::EventsRead]),
-        origin: None,
-        embed_version: Some(embed_version.parse()?),
-    };
+    let request: EmbedTokenRequest = EmbedTokenRequest::builder()
+        .player_ref("player-1001")
+        .scopes(vec![EmbedTokenRequestScopesItem::EmbedPlay, EmbedTokenRequestScopesItem::EventsRead])
+        .embed_version(embed_version.parse::<EmbedTokenRequestEmbedVersion>()?)
+        .try_into()?;
     let minted = client.create_embed_token(&request).await?;
     // Store the subject beside your player: it is how an event names them.
     println!("player-1001 is {}", minted.subject);
